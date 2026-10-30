@@ -477,6 +477,22 @@
         </a>
     </div>
 </footer>
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
 
+document.querySelectorAll(
+    '.section-heading, .glass, .project-card, .skill-card, .experience-card'
+).forEach(element => {
+    element.classList.add('reveal');
+    observer.observe(element);
+});
+</script>
 </body>
 </html>
