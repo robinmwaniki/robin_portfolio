@@ -20,129 +20,324 @@
   <meta name="twitter:image" content="https://robin-portfolio.vercel.app/profile.jpeg">
   <title>Robin Mwaniki | Software Developer</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg">
+
+  <!-- Apply the saved or system theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Robin Mwaniki","jobTitle":"Software Developer","email":"robinmwaniki3@gmail.com","url":"https://robin-portfolio.vercel.app/","sameAs":["https://github.com/robinmwaniki","https://www.instagram.com/_.r.ob.in._"],"address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"knowsAbout":["Java","Spring Boot","REST APIs","PostgreSQL","MySQL","Docker"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Robin Mwaniki","jobTitle":"Software Developer","email":"robinmwaniki3@gmail.com","url":"https://robin-portfolio.vercel.app/","sameAs":["https://github.com/robinmwaniki","https://www.linkedin.com/in/your-linkedin-username","https://www.instagram.com/_.r.ob.in._"],"address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"knowsAbout":["Java","Spring Boot","REST APIs","PostgreSQL","MySQL","Docker"]}
   </script>
 </head>
 <body>
-  <div class="page-loader" id="pageLoader" aria-label="Loading portfolio"><div class="loader-mark">r<span>.</span></div><div class="loader-track"><span></span></div></div>
+  <div class="page-loader" id="pageLoader" aria-label="Loading portfolio">
+    <div class="loader-mark">r<span>.</span></div>
+    <div class="loader-track"><span></span></div>
+  </div>
   <div class="scroll-progress" id="scrollProgress"></div>
+
   <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <a href="#home" class="logo">robin<span>.</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#github">GitHub</a>
-        <a href="assets/Robin-Mwaniki-CV.pdf" class="nav-resume" download>Download CV <i class="fa-solid fa-download"></i></a>
-        <a href="#contact" class="nav-contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <div class="nav-right">
+        <div class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#github">GitHub</a>
+          <a href="assets/Robin-Mwaniki-CV.pdf" class="nav-resume" download>Download CV <i class="fa-solid fa-download"></i></a>
+          <a href="#contact" class="nav-contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero section-padding" id="home"><div class="container hero-layout">
-      <div class="hero-content reveal">
-        <div class="availability"><span class="status-dot"></span> Currently working at Data Integrated Limited</div>
-        <p class="eyebrow">HELLO, I'M</p><h1>Robin<br><span>Mwaniki.</span></h1>
-        <h2>Software Developer <span class="role-divider">/</span> Backend-focused</h2>
-        <p class="hero-description">I build backend applications and practical software solutions using Java, Spring Boot and modern web technologies. Passionate about clean code, APIs and solving real-world problems.</p>
-        <div class="hero-actions"><a href="#projects" class="btn btn-primary">Explore my work <i class="fa-solid fa-arrow-right"></i></a><a href="assets/Robin-Mwaniki-CV.pdf" class="btn btn-outline" download>Download CV <i class="fa-solid fa-download"></i></a></div>
-        <div class="social-links">
-          <a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.instagram.com/_.r.ob.in._" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="mailto:robinmwaniki3@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+    <section class="hero section-padding" id="home">
+      <div class="container hero-layout">
+        <div class="hero-content reveal">
+          <div class="availability"><span class="status-dot"></span> Currently working at Data Integrated Limited</div>
+          <p class="eyebrow">HELLO, I'M</p>
+          <h1>Robin<br><span>Mwaniki.</span></h1>
+          <h2>Software Developer <span class="role-divider">/</span> Backend-focused</h2>
+          <p class="hero-description">I build backend applications and practical software solutions using Java, Spring Boot and modern web technologies. Passionate about clean code, APIs and solving real-world problems.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="assets/Robin-Mwaniki-CV.pdf" class="btn btn-outline" download>Download CV <i class="fa-solid fa-download"></i></a>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="linkedin.com/in/robin-mwaniki-a55598339" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/_.r.ob.in._" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:robinmwaniki3@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="image-frame"><img src="profile.jpeg" alt="Robin Mwaniki" class="profile-image"></div>
+          <div class="floating-card">
+            <span class="floating-icon"><i class="fa-solid fa-code"></i></span>
+            <div><strong>Backend Development</strong><small>Java · Spring Boot · REST APIs</small></div>
+          </div>
+          <div class="visual-decoration decoration-one"></div>
+          <div class="visual-decoration decoration-two"></div>
         </div>
       </div>
-      <div class="hero-visual reveal"><div class="image-frame"><img src="profile.jpeg" alt="Robin Mwaniki" class="profile-image"></div>
-        <div class="floating-card"><span class="floating-icon"><i class="fa-solid fa-code"></i></span><div><strong>Backend Development</strong><small>Java · Spring Boot · REST APIs</small></div></div>
-        <div class="visual-decoration decoration-one"></div><div class="visual-decoration decoration-two"></div>
+      <div class="hero-bottom container"><span>BASED IN KENYA</span><span class="hero-line"></span><span>BUILDING WITH PURPOSE</span></div>
+    </section>
+
+    <section class="section section-padding" id="about">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">01 / ABOUT ME</p><h2>Building software with <span>purpose.</span></h2></div>
+        <div class="about-layout">
+          <div class="about-main glass-panel reveal">
+            <p class="about-lead">I'm a Computer Science diploma graduate from Zetech University with practical experience in backend software development.</p>
+            <p>My development journey has given me hands-on experience with Java, Spring Boot, REST API development, databases and software testing. During my time at Data Integrated Limited, I have worked on CRM-related backend functionality and gained experience collaborating within a development team.</p>
+            <p>I enjoy understanding how systems work behind the scenes, writing maintainable code and continuously learning technologies that help me become a better software engineer.</p>
+          </div>
+          <div class="about-details">
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><strong>Diploma in Computer Science</strong><span>Zetech University · 2024–2026</span></div></div>
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-laptop-code"></i></span><div><small>PRIMARY FOCUS</small><strong>Backend Development</strong><span>Java &amp; Spring Boot</span></div></div>
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>LOCATION</small><strong>Nairobi, Kenya</strong><span>Open to professional opportunities</span></div></div>
+          </div>
+        </div>
       </div>
-    </div><div class="hero-bottom container"><span>BASED IN KENYA</span><span class="hero-line"></span><span>BUILDING WITH PURPOSE</span></div></section>
+    </section>
 
-    <section class="section section-padding" id="about"><div class="container">
-      <div class="section-heading reveal"><p class="section-label">01 / ABOUT ME</p><h2>Building software with <span>purpose.</span></h2></div>
-      <div class="about-layout"><div class="about-main glass-panel reveal">
-        <p class="about-lead">I'm a Computer Science diploma graduate from Zetech University with practical experience in backend software development.</p>
-        <p>My development journey has given me hands-on experience with Java, Spring Boot, REST API development, databases and software testing. During my time at Data Integrated Limited, I have worked on CRM-related backend functionality and gained experience collaborating within a development team.</p>
-        <p>I enjoy understanding how systems work behind the scenes, writing maintainable code and continuously learning technologies that help me become a better software engineer.</p>
-      </div><div class="about-details">
-        <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><strong>Diploma in Computer Science</strong><span>Zetech University · 2024–2026</span></div></div>
-        <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-laptop-code"></i></span><div><small>PRIMARY FOCUS</small><strong>Backend Development</strong><span>Java & Spring Boot</span></div></div>
-        <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>LOCATION</small><strong>Nairobi, Kenya</strong><span>Open to professional opportunities</span></div></div>
-      </div></div>
-    </div></section>
-
-    <section class="section section-padding skills-section" id="skills"><div class="container">
-      <div class="section-heading reveal"><p class="section-label">02 / TECHNICAL SKILLS</p><h2>Tools I work <span>with.</span></h2><p class="section-description">Technologies and tools I use to build, test and maintain software.</p></div>
-      <div class="skills-grid">
-        <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-code"></i><span>01</span></div><h3>Programming</h3><p>Languages I use to develop applications and implement software logic.</p><div class="skill-tags"><span>Java</span><span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
-        <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-server"></i><span>02</span></div><h3>Backend Development</h3><p>Building application logic, backend services and API integrations.</p><div class="skill-tags"><span>Spring Boot</span><span>REST APIs</span><span>Spring Data JPA</span><span>Spring Security</span></div></article>
-        <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-database"></i><span>03</span></div><h3>Databases</h3><p>Working with relational databases and application data persistence.</p><div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span></div></article>
-        <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-screwdriver-wrench"></i><span>04</span></div><h3>Development Tools</h3><p>Tools that support testing, builds, collaboration and development workflows.</p><div class="skill-tags"><span>Git</span><span>Maven</span><span>Docker</span><span>Postman</span><span>JUnit</span></div></article>
+    <section class="section section-padding skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">02 / TECHNICAL SKILLS</p><h2>Tools I work <span>with.</span></h2><p class="section-description">Technologies and tools I use to build, test and maintain software.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-code"></i><span>01</span></div><h3>Programming</h3><p>Languages I use to develop applications and implement software logic.</p><div class="skill-tags"><span>Java</span><span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-server"></i><span>02</span></div><h3>Backend Development</h3><p>Building application logic, backend services and API integrations.</p><div class="skill-tags"><span>Spring Boot</span><span>REST APIs</span><span>Spring Data JPA</span><span>Spring Security</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-database"></i><span>03</span></div><h3>Databases</h3><p>Working with relational databases and application data persistence.</p><div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-screwdriver-wrench"></i><span>04</span></div><h3>Development Tools</h3><p>Tools that support testing, builds, collaboration and development workflows.</p><div class="skill-tags"><span>Git</span><span>Maven</span><span>Docker</span><span>Postman</span><span>JUnit</span></div></article>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section section-padding code-section" id="code"><div class="container code-layout">
-      <div class="section-heading reveal"><p class="section-label">03 / UNDER THE HOOD</p><h2>A little look at how I <span>build.</span></h2><p class="section-description">A small Spring Boot example, typed out to reflect the backend work I enjoy.</p><div class="code-caption"><span class="status-dot"></span> Java · Spring Boot · REST API</div></div>
-      <div class="editor glass-panel reveal"><div class="editor-top"><div class="editor-dots"><i></i><i></i><i></i></div><span>GreetingController.java</span><button id="replayCode" aria-label="Replay code animation"><i class="fa-solid fa-rotate-right"></i></button></div><pre class="code-window"><code id="codeTyping" aria-label="Animated Java code"></code><span class="typing-cursor"></span></pre><div class="editor-footer"><span><i class="fa-solid fa-circle-check"></i> Example REST controller</span><span>Java 21</span></div></div>
-    </div></section>
-
-    <section class="section section-padding" id="projects"><div class="container">
-      <div class="section-heading reveal"><p class="section-label">04 / SELECTED WORK</p><h2>Projects I've <span>worked on.</span></h2><p class="section-description">A closer look at the problems, implementation and technologies behind selected projects.</p></div>
-      <div class="projects-grid case-study-grid">
-        <article class="project-card case-study glass-panel reveal"><div class="project-top"><div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div><a href="https://github.com/robinmwaniki/Smart-Attachment_-Internship-Management-Platform" target="_blank" rel="noopener noreferrer" aria-label="View Smart Attachment project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div><p class="project-category">WEB APPLICATION · ACADEMIC PROJECT</p><h3>Smart Attachment & Internship Management Platform</h3><p class="project-description">A platform designed to streamline student internship applications, company opportunities and attachment administration.</p><div class="case-details"><h4>Problem addressed</h4><p>Attachment applications and progress tracking can become difficult to coordinate when handled through disconnected emails and spreadsheets.</p><h4>Implementation focus</h4><ul><li>Student registration and profile management</li><li>Internship opportunities and application workflow</li><li>Resume uploads and application status management</li><li>Logbook, attendance and progress tracking concepts</li></ul></div><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Thymeleaf</span><span>PostgreSQL</span><span>Docker</span></div><a class="project-link" href="https://github.com/robinmwaniki/Smart-Attachment_-Internship-Management-Platform" target="_blank" rel="noopener noreferrer">View source code <i class="fa-solid fa-arrow-right"></i></a></article>
-        <article class="project-card case-study glass-panel reveal"><div class="project-top"><div class="project-icon"><i class="fa-solid fa-users-gear"></i></div><a href="https://github.com/robinmwaniki/employment-management-system" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management System"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div><p class="project-category">BACKEND APPLICATION</p><h3>Employee Management System</h3><p class="project-description">An employee management application featuring authentication, role-based access and employee administration functionality.</p><div class="case-details"><h4>Problem addressed</h4><p>Organizations need a structured way to manage employee records while controlling access to sensitive operations.</p><h4>Implementation focus</h4><ul><li>JWT-based authentication</li><li>Role-based authorization for Admin, HR Manager and Employee</li><li>Employee and department management</li><li>Database migrations and deployment configuration</li></ul></div><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>PostgreSQL</span></div><a class="project-link" href="https://github.com/robinmwaniki/employment-management-system" target="_blank" rel="noopener noreferrer">View source code <i class="fa-solid fa-arrow-right"></i></a></article>
+    <section class="section section-padding code-section" id="code">
+      <div class="container code-layout">
+        <div class="section-heading reveal">
+          <p class="section-label">03 / UNDER THE HOOD</p>
+          <h2>A little look at how I <span>build.</span></h2>
+          <p class="section-description">A small Spring Boot example, typed out to reflect the backend work I enjoy.</p>
+          <div class="code-caption"><span class="status-dot"></span> Java · Spring Boot · REST API</div>
+        </div>
+        <div class="editor glass-panel reveal">
+          <div class="editor-top">
+            <div class="editor-dots"><i></i><i></i><i></i></div>
+            <span>GreetingController.java</span>
+            <button id="replayCode" type="button" aria-label="Replay code animation"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <pre class="code-window"><code id="codeTyping" aria-label="Animated Java code"></code><span class="typing-cursor"></span></pre>
+          <div class="editor-footer"><span><i class="fa-solid fa-circle-check"></i> Example REST controller</span><span>Java 21</span></div>
+        </div>
       </div>
-      <div class="all-projects reveal"><a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Explore all repositories <i class="fa-brands fa-github"></i></a></div>
-    </div></section>
+    </section>
 
-    <section class="section section-padding github-section" id="github"><div class="container">
-      <div class="section-heading reveal"><p class="section-label">05 / OPEN SOURCE & ACTIVITY</p><h2>My work on <span>GitHub.</span></h2><p class="section-description">A live look at public repositories and contribution activity.</p></div>
-      <div class="github-panel glass-panel reveal"><div class="github-panel-head"><div><span class="github-kicker"><i class="fa-brands fa-github"></i> GITHUB PROFILE</span><h3>robinmwaniki</h3><p>Public repositories from my GitHub profile.</p></div><a class="text-link" href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer">Open GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-        <div class="github-stats" id="githubStats"><div class="stat"><strong id="repoCount">—</strong><span>Public repositories</span></div><div class="stat"><strong id="followerCount">—</strong><span>Followers</span></div><div class="stat"><strong id="followingCount">—</strong><span>Following</span></div></div>
-        <div class="contribution-wrap"><div class="contribution-heading"><strong>Contribution activity</strong><span>GitHub contribution calendar</span></div><img class="contribution-chart" src="https://ghchart.rshah.org/2563eb/robinmwaniki" alt="GitHub contribution graph for robinmwaniki" loading="lazy"><p class="github-note">Contribution chart provided by a third-party image service. Repository details below are fetched from the GitHub public API.</p></div>
-        <div class="repo-heading"><h4>Selected public repositories</h4><span id="repoStatus" aria-live="polite">Loading repositories…</span></div><div class="repo-grid" id="repoGrid"><div class="repo-placeholder">Fetching public repositories from GitHub…</div></div>
+    <section class="section section-padding" id="projects">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">04 / SELECTED WORK</p><h2>Projects I've <span>worked on.</span></h2><p class="section-description">A closer look at the problems, implementation and technologies behind selected projects.</p></div>
+        <div class="projects-grid case-study-grid">
+
+          <article class="project-card case-study glass-panel reveal">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="project-top-right">
+                <a href="https://github.com/robinmwaniki/Smart-Attachment_-Internship-Management-Platform" target="_blank" rel="noopener noreferrer" aria-label="View Smart Attachment project"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+            <p class="project-category">WEB APPLICATION · ACADEMIC PROJECT</p>
+            <h3>Smart Attachment &amp; Internship Management Platform</h3>
+            <p class="project-description">A platform designed to streamline student internship applications, company opportunities and attachment administration.</p>
+            <div class="case-details">
+              <h4>Problem addressed</h4>
+              <p>Attachment applications and progress tracking can become difficult to coordinate when handled through disconnected emails and spreadsheets.</p>
+              <h4>Implementation focus</h4>
+              <ul>
+                <li>Student registration and profile management</li>
+                <li>Internship opportunities and application workflow</li>
+                <li>Resume uploads and application status management</li>
+                <li>Logbook, attendance and progress tracking concepts</li>
+              </ul>
+            </div>
+            <div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Thymeleaf</span><span>PostgreSQL</span><span>Docker</span></div>
+            <a class="project-link" href="https://github.com/robinmwaniki/Smart-Attachment_-Internship-Management-Platform" target="_blank" rel="noopener noreferrer">View source code <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <article class="project-card case-study glass-panel reveal">
+            <div class="project-top">
+              <div class="project-icon"><i class="fa-solid fa-users-gear"></i></div>
+              <div class="project-top-right">
+                <span class="build-badge"><span class="status-dot"></span> Currently building</span>
+                <a href="https://github.com/robinmwaniki/employment-management-system" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management System"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+            <p class="project-category">BACKEND APPLICATION · IN DEVELOPMENT</p>
+            <h3>Employee Management System</h3>
+            <p class="project-description">An employee management application featuring authentication, role-based access and employee administration functionality.</p>
+            <p class="build-note"><i class="fa-solid fa-hammer"></i> In active development. New features and improvements are added regularly, so follow the commits on GitHub.</p>
+            <div class="case-details">
+              <h4>Problem addressed</h4>
+              <p>Organizations need a structured way to manage employee records while controlling access to sensitive operations.</p>
+              <h4>Implementation focus</h4>
+              <ul>
+                <li>JWT-based authentication</li>
+                <li>Role-based authorization for Admin, HR Manager and Employee</li>
+                <li>Employee and department management</li>
+                <li>Database migrations and deployment configuration</li>
+              </ul>
+            </div>
+
+            <details class="architecture">
+              <summary><i class="fa-solid fa-diagram-project"></i> View architecture <i class="fa-solid fa-chevron-down chevron"></i></summary>
+              <div class="arch-flow" role="img" aria-label="Request flow: client, JWT security filter, REST controller, service layer, repository, PostgreSQL database">
+                <div class="arch-node"><i class="fa-solid fa-laptop"></i><div><strong>Client</strong><small>Browser or API consumer</small></div></div>
+                <span class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                <div class="arch-node"><i class="fa-solid fa-shield-halved"></i><div><strong>Security filter chain</strong><small>JWT validation and role checks</small></div></div>
+                <span class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                <div class="arch-node"><i class="fa-solid fa-route"></i><div><strong>REST controllers</strong><small>Request mapping and validation</small></div></div>
+                <span class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                <div class="arch-node"><i class="fa-solid fa-gears"></i><div><strong>Service layer</strong><small>Business rules and transactions</small></div></div>
+                <span class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                <div class="arch-node"><i class="fa-solid fa-layer-group"></i><div><strong>Repositories</strong><small>Spring Data JPA</small></div></div>
+                <span class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></span>
+                <div class="arch-node"><i class="fa-solid fa-database"></i><div><strong>PostgreSQL</strong><small>Persistent storage</small></div></div>
+              </div>
+            </details>
+
+            <div class="project-tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>PostgreSQL</span></div>
+            <a class="project-link" href="https://github.com/robinmwaniki/employment-management-system" target="_blank" rel="noopener noreferrer">View source code <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+        </div>
+        <div class="all-projects reveal"><a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Explore all repositories <i class="fa-brands fa-github"></i></a></div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section section-padding experience-section" id="experience"><div class="container">
-      <div class="section-heading reveal"><p class="section-label">06 / EXPERIENCE</p><h2>My professional <span>journey.</span></h2></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">AUGUST 2026 – PRESENT</span><span class="timeline-status">CURRENT ROLE</span></div><h3>Developer Intern</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Continuing my professional development as part of the software development team, working with backend technologies and contributing to application development.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>PostgreSQL</span></div></div></article>
-        <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">MAY 2026 – AUGUST 2026</span><span class="timeline-status completed">COMPLETED</span></div><h3>Industrial Attachment</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Gained practical experience in backend development, developing CRM REST endpoints, working with Spring Data JPA and PostgreSQL, writing JUnit tests and testing APIs with Postman.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>JUnit</span><span>Maven</span><span>Git</span></div></div></article>
+    <section class="section section-padding github-section" id="github">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">05 / OPEN SOURCE &amp; ACTIVITY</p><h2>My work on <span>GitHub.</span></h2><p class="section-description">A live look at public repositories and contribution activity.</p></div>
+        <div class="github-panel glass-panel reveal">
+          <div class="github-panel-head">
+            <div><span class="github-kicker"><i class="fa-brands fa-github"></i> GITHUB PROFILE</span><h3>robinmwaniki</h3><p>Public repositories from my GitHub profile.</p></div>
+            <a class="text-link" href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer">Open GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <div class="github-stats" id="githubStats">
+            <div class="stat"><strong id="repoCount">—</strong><span>Public repositories</span></div>
+            <div class="stat"><strong id="followerCount">—</strong><span>Followers</span></div>
+            <div class="stat"><strong id="followingCount">—</strong><span>Following</span></div>
+          </div>
+          <div class="contribution-wrap">
+            <div class="contribution-heading"><strong>Contribution activity</strong><span>GitHub contribution calendar</span></div>
+            <img class="contribution-chart" src="https://ghchart.rshah.org/2563eb/robinmwaniki" alt="GitHub contribution graph for robinmwaniki" loading="lazy">
+            <p class="github-note">Contribution chart provided by a third-party image service. Repository details below are fetched from the GitHub public API.</p>
+          </div>
+          <div class="repo-heading"><h4>Selected public repositories</h4><span id="repoStatus" aria-live="polite">Loading repositories…</span></div>
+          <div class="repo-grid" id="repoGrid"><div class="repo-placeholder">Fetching public repositories from GitHub…</div></div>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section section-padding terminal-section" id="terminal"><div class="container terminal-layout">
-      <div class="section-heading reveal"><p class="section-label">07 / EXPLORE INTERACTIVELY</p><h2>Take a look around my <span>terminal.</span></h2><p class="section-description">Try a command to explore my background. Type <code>help</code> to see what's available.</p></div>
-      <div class="terminal glass-panel reveal"><div class="terminal-bar"><div class="editor-dots"><i></i><i></i><i></i></div><span>robin@portfolio: ~</span><button id="clearTerminal" aria-label="Clear terminal"><i class="fa-solid fa-eraser"></i></button></div><div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="terminal-muted">Welcome. This is an interactive portfolio terminal.</p><p>Type <b>help</b> and press Enter to get started.</p></div><form class="terminal-input-row" id="terminalForm"><label for="terminalInput">robin@portfolio:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…"><button type="submit" aria-label="Run command"><i class="fa-solid fa-arrow-right"></i></button></form></div>
-    </div></section>
+    <section class="section section-padding experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">06 / EXPERIENCE</p><h2>My professional <span>journey.</span></h2></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">AUGUST 2026 – PRESENT</span><span class="timeline-status">CURRENT ROLE</span></div><h3>Developer Intern</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Continuing my professional development as part of the software development team, working with backend technologies and contributing to application development.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>PostgreSQL</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">MAY 2026 – AUGUST 2026</span><span class="timeline-status completed">COMPLETED</span></div><h3>Industrial Attachment</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Gained practical experience in backend development, developing CRM REST endpoints, working with Spring Data JPA and PostgreSQL, writing JUnit tests and testing APIs with Postman.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>JUnit</span><span>Maven</span><span>Git</span></div></div></article>
+        </div>
+      </div>
+    </section>
 
-    <section class="section section-padding contact-section" id="contact"><div class="container"><div class="contact-layout">
-      <div class="contact-copy reveal"><p class="section-label">08 / GET IN TOUCH</p><h2>Have a project or opportunity in mind?</h2><p>I'm interested in connecting with developers, learning from others and exploring opportunities to build meaningful software.</p><div class="contact-method"><i class="fa-regular fa-envelope"></i><div><small>EMAIL</small><a href="mailto:robinmwaniki3@gmail.com">robinmwaniki3@gmail.com</a></div></div><div class="contact-method"><i class="fa-brands fa-whatsapp"></i><div><small>WHATSAPP</small><a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer">Send me a message</a></div></div></div>
-      <form class="contact-form glass-panel reveal" id="contactForm">
-        <input type="hidden" name="access_key" value="ebd3ec57-9843-4943-ae7e-6ad57f01d966">
-        <input type="hidden" name="from_name" value="Robin Mwaniki Portfolio">
-        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-        <div class="form-heading"><h3>Send a message</h3><p>I'll get back to you as soon as I can.</p></div>
-        <label for="senderName">Your name</label><input id="senderName" name="name" type="text" placeholder="e.g. Jane Doe" required minlength="2">
-        <label for="senderEmail">Email address</label><input id="senderEmail" name="email" type="email" placeholder="you@example.com" required>
-        <label for="senderSubject">Subject</label><input id="senderSubject" name="subject" type="text" placeholder="What would you like to discuss?" required>
-        <label for="senderMessage">Message</label><textarea id="senderMessage" name="message" rows="5" placeholder="Write your message here…" required minlength="10"></textarea>
-        <button type="submit" class="btn btn-primary form-submit">Send message <i class="fa-solid fa-paper-plane"></i></button>
-        <p class="form-note" id="formNote" role="status" aria-live="polite">Your message will be sent directly to my inbox.</p>
-      </form>
-    </div></div></section>
+    <section class="section section-padding terminal-section" id="terminal">
+      <div class="container terminal-layout">
+        <div class="section-heading reveal">
+          <p class="section-label">07 / EXPLORE INTERACTIVELY</p>
+          <h2>Take a look around my <span>terminal.</span></h2>
+          <p class="section-description">Try a command to explore my background. Type <code>help</code> to see what's available.</p>
+        </div>
+        <div class="terminal glass-panel reveal">
+          <div class="terminal-bar">
+            <div class="editor-dots"><i></i><i></i><i></i></div>
+            <span>robin@portfolio: ~</span>
+            <button id="clearTerminal" type="button" aria-label="Clear terminal"><i class="fa-solid fa-eraser"></i></button>
+          </div>
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+            <p class="terminal-muted">Welcome. This is an interactive portfolio terminal.</p>
+            <p>Type <b>help</b> and press Enter to get started.</p>
+          </div>
+          <form class="terminal-input-row" id="terminalForm">
+            <label for="terminalInput">robin@portfolio:~$</label>
+            <input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type a command…">
+            <button type="submit" aria-label="Run command"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-padding contact-section" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-copy reveal">
+            <p class="section-label">08 / GET IN TOUCH</p>
+            <h2>Have a project or opportunity in mind?</h2>
+            <p>I'm interested in connecting with developers, learning from others and exploring opportunities to build meaningful software.</p>
+            <div class="contact-method"><i class="fa-regular fa-envelope"></i><div><small>EMAIL</small><a href="mailto:robinmwaniki3@gmail.com">robinmwaniki3@gmail.com</a></div></div>
+            <div class="contact-method"><i class="fa-brands fa-linkedin-in"></i><div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/your-linkedin-username" target="_blank" rel="noopener noreferrer">Connect with me</a></div></div>
+            <div class="contact-method"><i class="fa-brands fa-whatsapp"></i><div><small>WHATSAPP</small><a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer">Send me a message</a></div></div>
+          </div>
+          <form class="contact-form glass-panel reveal" id="contactForm">
+            <input type="hidden" name="access_key" value="ebd3ec57-9843-4943-ae7e-6ad57f01d966">
+            <input type="hidden" name="from_name" value="Robin Mwaniki Portfolio">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+            <div class="form-heading"><h3>Send a message</h3><p>I'll get back to you as soon as I can.</p></div>
+            <label for="senderName">Your name</label>
+            <input id="senderName" name="name" type="text" placeholder="e.g. Jane Doe" required minlength="2">
+            <label for="senderEmail">Email address</label>
+            <input id="senderEmail" name="email" type="email" placeholder="you@example.com" required>
+            <label for="senderSubject">Subject</label>
+            <input id="senderSubject" name="subject" type="text" placeholder="What would you like to discuss?" required>
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" name="message" rows="5" placeholder="Write your message here…" required minlength="10"></textarea>
+            <button type="submit" class="btn btn-primary form-submit">Send message <i class="fa-solid fa-paper-plane"></i></button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite">Your message will be sent directly to my inbox.</p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="container footer-content"><a href="#home" class="logo">robin<span>.</span></a><p>Designed & built by Robin Mwaniki © <span id="year">2026</span></p><a href="#home" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div></footer>
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#home" class="logo">robin<span>.</span></a>
+      <p>Designed &amp; built by Robin Mwaniki © <span id="year">2026</span></p>
+      <a href="#home" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </footer>
+
   <script src="script.js" defer></script>
 </body>
 </html>
