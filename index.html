@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contact-form-states.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Robin Mwaniki","jobTitle":"Software Developer","email":"robinmwaniki3@gmail.com","url":"https://robin-portfolio.vercel.app/","sameAs":["https://github.com/robinmwaniki","https://www.instagram.com/_.r.ob.in._"],"address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"knowsAbout":["Java","Spring Boot","REST APIs","PostgreSQL","MySQL","Docker"]}
   </script>
@@ -126,7 +127,18 @@
 
     <section class="section section-padding contact-section" id="contact"><div class="container"><div class="contact-layout">
       <div class="contact-copy reveal"><p class="section-label">08 / GET IN TOUCH</p><h2>Have a project or opportunity in mind?</h2><p>I'm interested in connecting with developers, learning from others and exploring opportunities to build meaningful software.</p><div class="contact-method"><i class="fa-regular fa-envelope"></i><div><small>EMAIL</small><a href="mailto:robinmwaniki3@gmail.com">robinmwaniki3@gmail.com</a></div></div><div class="contact-method"><i class="fa-brands fa-whatsapp"></i><div><small>WHATSAPP</small><a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer">Send me a message</a></div></div></div>
-      <form class="contact-form glass-panel reveal" id="contactForm" action="https://formsubmit.co/robinmwaniki3@gmail.com" method="POST"><input type="hidden" name="_subject" value="New portfolio enquiry"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><div class="form-heading"><h3>Send a message</h3><p>I'll get back to you as soon as I can.</p></div><label for="senderName">Your name</label><input id="senderName" name="name" type="text" placeholder="e.g. Jane Doe" required minlength="2"><label for="senderEmail">Email address</label><input id="senderEmail" name="email" type="email" placeholder="you@example.com" required><label for="senderSubject">Subject</label><input id="senderSubject" name="subject" type="text" placeholder="What would you like to discuss?" required><label for="senderMessage">Message</label><textarea id="senderMessage" name="message" rows="5" placeholder="Write your message here…" required minlength="10"></textarea><button type="submit" class="btn btn-primary form-submit">Send message <i class="fa-solid fa-paper-plane"></i></button><p class="form-note" id="formNote">The first submission may require email activation from FormSubmit.</p></form>
+      <form class="contact-form glass-panel reveal" id="contactForm">
+        <input type="hidden" name="access_key" value="ebd3ec57-9843-4943-ae7e-6ad57f01d966">
+        <input type="hidden" name="from_name" value="Robin Mwaniki Portfolio">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+        <div class="form-heading"><h3>Send a message</h3><p>I'll get back to you as soon as I can.</p></div>
+        <label for="senderName">Your name</label><input id="senderName" name="name" type="text" placeholder="e.g. Jane Doe" required minlength="2">
+        <label for="senderEmail">Email address</label><input id="senderEmail" name="email" type="email" placeholder="you@example.com" required>
+        <label for="senderSubject">Subject</label><input id="senderSubject" name="subject" type="text" placeholder="What would you like to discuss?" required>
+        <label for="senderMessage">Message</label><textarea id="senderMessage" name="message" rows="5" placeholder="Write your message here…" required minlength="10"></textarea>
+        <button type="submit" class="btn btn-primary form-submit">Send message <i class="fa-solid fa-paper-plane"></i></button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite">Your message will be sent directly to my inbox.</p>
+      </form>
     </div></div></section>
   </main>
 
