@@ -546,6 +546,17 @@ footer {
     }
 
     .reveal {
+
+       /* Fix loader getting stuck on the screen */
+#pageLoader.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#pageLoader {
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
         opacity: 1;
         transform: none;
     }
