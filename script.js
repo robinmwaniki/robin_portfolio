@@ -11,6 +11,66 @@
   else window.addEventListener('load', hideLoader, { once: true });
   window.setTimeout(hideLoader, 1800);
 
+  // Light / dark theme.
+  const root = document.documentElement;
+  const themeToggle = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+  const themeColors = { light: '#f7f9fc', dark: '#0b1120' };
+  const systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const readSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem('theme');
+      return saved === 'light' || saved === 'dark' ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const getTheme = () => {
+    const attribute = root.getAttribute('data-theme');
+    if (attribute === 'light' || attribute === 'dark') return attribute;
+    return systemQuery.matches ? 'dark' : 'light';
+  };
+
+  function applyTheme(theme, persist = false) {
+    root.setAttribute('data-theme', theme);
+    themeMeta?.setAttribute('content', themeColors[theme]);
+
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      themeToggle.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem('theme', theme);
+      } catch (error) {
+        /* Storage can be unavailable (private mode); the theme still applies. */
+      }
+    }
+  }
+
+  applyTheme(getTheme());
+
+  themeToggle?.addEventListener('click', () => {
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+  });
+
+  // Follow system changes only while the visitor has not chosen a theme.
+  const onSystemChange = event => {
+    if (!readSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+  };
+  if (typeof systemQuery.addEventListener === 'function') {
+    systemQuery.addEventListener('change', onSystemChange);
+  } else if (typeof systemQuery.addListener === 'function') {
+    systemQuery.addListener(onSystemChange);
+  }
+
   // Scroll progress bar.
   const progress = $('#scrollProgress');
   const updateProgress = () => {
@@ -170,7 +230,7 @@
     about: 'I am Robin Mwaniki, a Computer Science diploma graduate and software developer based in Nairobi, Kenya. I focus on Java, Spring Boot and backend application development.',
     skills: 'Java · Spring Boot · REST APIs · Spring Data JPA · PostgreSQL · MySQL · PHP · HTML · CSS · Git · Maven · Docker · Postman · JUnit.',
     experience: 'Developer Intern at Data Integrated Limited (August 2026 – Present). Previously completed industrial attachment there from May to August 2026, working with backend development, CRM REST endpoints, Spring Data JPA, PostgreSQL, JUnit and Postman.',
-    projects: 'Featured projects: Smart Attachment & Internship Management Platform, and Employee Management System. Scroll to the Projects section or type github to browse source repositories.',
+    projects: 'Featured projects: Smart Attachment & Internship Management Platform, and Employee Management System (currently building). Scroll to the Projects section or type github to browse source repositories.',
     contact: 'Email: robinmwaniki3@gmail.com | WhatsApp: +254 110 628 542. Use the contact form near the bottom of this page.',
     github: 'Opening github.com/robinmwaniki in a new tab.'
   };
