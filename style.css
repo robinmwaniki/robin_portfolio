@@ -286,7 +286,8 @@ button { font-family: inherit; }
 
 .logo span,
 .hero h1 span,
-.section-heading h2 span { color: var(--blue); }
+.section-heading h2 span,
+.hire-copy h2 span { color: var(--blue); }
 
 .nav-links {
   display: flex;
@@ -582,7 +583,8 @@ button { font-family: inherit; }
 .section-label { margin: 0 0 12px; }
 
 .section-heading h2,
-.contact-copy h2 {
+.contact-copy h2,
+.hire-copy h2 {
   font: 700 clamp(2.1rem, 4vw, 3.25rem)/1.15 'Space Grotesk', sans-serif;
   letter-spacing: -1.8px;
   margin: 0 0 15px;
@@ -668,7 +670,8 @@ button { font-family: inherit; }
 }
 
 .skill-card:hover,
-.project-card:hover {
+.project-card:hover,
+.cert-card:hover {
   transform: translateY(-6px);
   border-color: var(--blue-border);
 }
@@ -700,6 +703,44 @@ button { font-family: inherit; }
   padding: 5px 9px;
   border-radius: 7px;
 }
+
+/* Currently learning strip */
+.learning-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 18px;
+}
+
+.learning-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--blue);
+}
+
+.learning-items { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.learning-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border: 1px solid var(--blue-border);
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.learning-chip i { color: var(--blue); }
 
 /* ---------- Code editor ---------- */
 .code-layout {
@@ -947,6 +988,20 @@ button { font-family: inherit; }
   font-size: 0.7rem;
 }
 
+/* CI status badge */
+.ci-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.72rem;
+  color: var(--subtle);
+}
+
+.ci-badge { display: inline-flex; line-height: 0; }
+.ci-badge img { height: 20px; width: auto; }
+
 .project-link {
   display: inline-flex;
   gap: 9px;
@@ -1092,6 +1147,40 @@ button { font-family: inherit; }
 .timeline-content h4 { font-size: 0.83rem; color: var(--muted); margin: 0 0 13px; }
 .timeline-content p { font-size: 0.83rem; color: var(--muted); margin: 0 0 16px; }
 
+/* ---------- Certifications ---------- */
+.cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+.cert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 19px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.cert-badge {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 1.3rem;
+}
+
+.cert-issuer {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--blue);
+}
+
+.cert-body h3 { font: 600 1.1rem/1.35 'Space Grotesk', sans-serif; margin: 4px 0 6px; }
+.cert-meta { font-size: 0.78rem; color: var(--muted); margin: 0; }
+
 /* ---------- Terminal ---------- */
 .terminal-layout {
   display: grid;
@@ -1145,6 +1234,53 @@ button { font-family: inherit; }
   border-radius: 8px;
   cursor: pointer;
 }
+
+/* ---------- Hire me / availability ---------- */
+.hire-section { padding-bottom: 40px; }
+
+.hire-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  padding: 40px;
+  border-radius: 26px;
+}
+
+.hire-copy .availability { margin-bottom: 22px; }
+.hire-copy > p:not(.section-label) { color: var(--muted); font-size: 0.95rem; max-width: 470px; margin: 0 0 26px; }
+.hire-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+
+.hire-details { display: grid; gap: 11px; }
+
+.hire-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card-inner);
+}
+
+.hire-item > i {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.95rem;
+}
+
+.hire-item small,
+.hire-item strong,
+.hire-item span { display: block; }
+.hire-item small { font-size: 0.6rem; letter-spacing: 1.4px; font-weight: 700; color: var(--subtle); }
+.hire-item strong { font-size: 0.86rem; line-height: 1.4; }
+.hire-item span { font-size: 0.74rem; color: var(--muted); }
 
 /* ---------- Contact ---------- */
 .contact-section { padding-bottom: 125px; }
@@ -1317,6 +1453,7 @@ button { font-family: inherit; }
   .code-layout,
   .terminal-layout { gap: 35px; }
   .contact-layout { gap: 40px; }
+  .hire-panel { gap: 30px; padding: 32px; }
 }
 
 @media (max-width: 760px) {
@@ -1361,11 +1498,13 @@ button { font-family: inherit; }
   .about-layout,
   .code-layout,
   .terminal-layout,
-  .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+  .contact-layout,
+  .hire-panel { grid-template-columns: 1fr; gap: 30px; }
 
   .about-main { padding: 24px; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
-  .case-study-grid { grid-template-columns: 1fr; }
+  .case-study-grid,
+  .cert-grid { grid-template-columns: 1fr; }
   .code-layout .section-heading,
   .terminal-layout .section-heading { margin-bottom: 0; }
   .github-panel { padding: 20px; }
@@ -1377,6 +1516,8 @@ button { font-family: inherit; }
   .timeline { padding-left: 25px; }
   .timeline-marker { left: -32px; }
   .timeline-content { padding: 20px; }
+  .hire-panel { padding: 24px; }
+  .hire-section { padding-bottom: 20px; }
   .contact-form { padding: 22px; }
   .footer-content { padding: 20px 0; flex-wrap: wrap; }
   .footer p { order: 3; width: 100%; margin: 0; }
@@ -1385,7 +1526,8 @@ button { font-family: inherit; }
 
 @media (max-width: 430px) {
   .skills-grid { grid-template-columns: 1fr; }
-  .hero-actions .btn { width: 100%; }
+  .hero-actions .btn,
+  .hire-actions .btn { width: 100%; }
   .github-stats { grid-template-columns: 1fr; }
   .github-stats .stat { display: flex; align-items: center; justify-content: space-between; }
   .timeline-meta { align-items: flex-start; flex-direction: column; gap: 7px; }
@@ -1393,4 +1535,5 @@ button { font-family: inherit; }
   .terminal-input-row label { font-size: 0.64rem; }
   .code-window { padding: 20px 15px; font-size: 0.68rem; }
   .project-top { flex-wrap: wrap; }
+  .learning-strip { padding: 16px; }
 }
