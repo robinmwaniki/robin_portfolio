@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://robin-portfolio.vercel.app/sitemap.xml
+Sitemap: https://robin-portfolio-chi.vercel.app/sitemap.xml
