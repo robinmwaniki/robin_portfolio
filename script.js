@@ -28,6 +28,9 @@
   };
 
   const getTheme = () => {
+    const saved = readSavedTheme();
+    if (saved) return saved;
+
     const attribute = root.getAttribute('data-theme');
     if (attribute === 'light' || attribute === 'dark') return attribute;
     return systemQuery.matches ? 'dark' : 'light';
