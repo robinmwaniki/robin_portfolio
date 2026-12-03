@@ -2820,3 +2820,15 @@ body.site-reatech-layout::before { display: none; }
   .site-reatech-layout .footer-main { grid-template-columns: 1fr; gap: 28px; }
   .site-reatech-layout .footer-intro { grid-column: auto; }
 }
+
+
+/* Keep in-page navigation targets visible below the sticky site header. */
+.site-reatech-layout main section[id] {
+  scroll-margin-top: 98px;
+}
+
+@media (max-width: 760px) {
+  .site-reatech-layout main section[id] {
+    scroll-margin-top: 88px;
+  }
+}
