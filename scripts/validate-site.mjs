@@ -45,7 +45,7 @@ const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((
 if (!clientScript.includes("const projectFilters = $$('[data-project-filter]')")) {
   errors.push('Project filters must use querySelectorAll through the $ helper.');
 }
-if (!clientScript.includes("const projectCards = $('[data-project-category]')")) {
+if (!/const projectCards = \$\$\(/.test(clientScript)) {
   errors.push('Project cards must use querySelectorAll through the $ helper.');
 }
 if (!clientScript.includes("const saved = readSavedTheme();") || !clientScript.includes("if (saved) return saved;")) {
