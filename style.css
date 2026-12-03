@@ -3401,3 +3401,57 @@ body.site-reatech-layout::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .site-reatech-layout #experience .timeline-content { transition: none; }
 }
+
+
+/* Process workflow: pair each step number with a concise engineering phase. */
+.site-reatech-layout .process-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 36px;
+  margin-bottom: 27px;
+}
+.site-reatech-layout .process-step-meta > span {
+  display: inline-flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px solid var(--blue-border);
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font: 700 .72rem 'JetBrains Mono', monospace;
+}
+.site-reatech-layout .process-step-meta small {
+  color: var(--muted);
+  font: 700 .58rem 'JetBrains Mono', monospace;
+  letter-spacing: .09em;
+}
+.site-reatech-layout .process-step > i {
+  margin-bottom: 15px;
+}
+.site-reatech-layout .process-step h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+.site-reatech-layout .process-step p {
+  max-width: 29ch;
+  margin-bottom: 0;
+}
+.site-reatech-layout .process-step {
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.site-reatech-layout .process-step:hover {
+  background: var(--section-alt);
+  box-shadow: inset 0 3px 0 var(--blue);
+}
+@media (max-width: 620px) {
+  .site-reatech-layout .process-step-meta { margin-bottom: 20px; }
+  .site-reatech-layout .process-step p { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-reatech-layout .process-step { transition: none; }
+}
