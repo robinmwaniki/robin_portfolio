@@ -55,6 +55,10 @@ const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)]
 const allowedCategories = new Set(['platform', 'backend', 'web-app']);
 
 if (!html.includes('id="projectFilterStatus"')) errors.push('Missing live project-filter status region.');
+if (!html.includes('aria-controls="navLinks"')) errors.push('Mobile navigation toggle must identify its controlled navigation element.');
+if (!html.includes('aria-expanded="false"')) errors.push('Mobile navigation toggle must expose its collapsed state.');
+if (!clientScript.includes("event.key !== 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
+if (!clientScript.includes("menuToggle?.focus()")) errors.push('Escape-key dismissal must return focus to the navigation toggle.');
 if (!html.includes('aria-label="Filter projects by category"')) errors.push('Project filters need an accessible group label.');
 if (filterButtons.length !== 4 || !filterButtons.includes('all')) {
   errors.push('Expected four project filter buttons, including the all-projects filter.');
