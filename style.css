@@ -2732,8 +2732,8 @@ body.site-reatech-layout::before { display: none; }
 }
 .site-reatech-layout .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(150px, .8fr));
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(135px, .8fr));
+  gap: 40px;
   padding-top: 62px;
   padding-bottom: 50px;
 }
@@ -3594,4 +3594,11 @@ body.site-reatech-layout::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-reatech-layout .repo-card { transition: none; }
+}
+
+
+/* Keep the expanded footer navigation balanced at intermediate widths. */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .site-reatech-layout .footer-main { gap: 26px; }
+  .site-reatech-layout .footer-nav-group a { overflow-wrap: anywhere; }
 }
