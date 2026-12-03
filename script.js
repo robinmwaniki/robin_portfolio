@@ -350,9 +350,11 @@
     if (!contactForm.reportValidity()) return;
 
     const originalButtonHtml = submitButton?.innerHTML;
+    contactForm.setAttribute('aria-busy', 'true');
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin"></i>';
+      submitButton.setAttribute('aria-disabled', 'true');
+      submitButton.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
     }
     if (formNote) {
       formNote.classList.remove('success', 'error');
@@ -365,10 +367,17 @@
         body: new FormData(contactForm),
         headers: { Accept: 'application/json' }
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result = {};
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch (parseError) {
+        /* A non-JSON response should produce the same safe fallback as any API error. */
+      }
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'The message could not be sent. Please try again.');
+      if (!response.ok || result.success !== true) {
+        const apiMessage = typeof result.message === 'string' ? result.message : '';
+        throw new Error(apiMessage || 'The message could not be sent. Please try again or email me directly.');
       }
 
       contactForm.reset();
@@ -383,8 +392,10 @@
           error.message || 'Something went wrong. Please try again or email me directly.';
       }
     } finally {
+      contactForm.removeAttribute('aria-busy');
       if (submitButton) {
         submitButton.disabled = false;
+        submitButton.removeAttribute('aria-disabled');
         submitButton.innerHTML =
           originalButtonHtml || 'Send message <i class="fa-solid fa-paper-plane"></i>';
       }
