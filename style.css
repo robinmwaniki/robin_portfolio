@@ -2140,3 +2140,287 @@ main { display: flex; flex-direction: column; }
   .case-study-grid > .project-card .project-category { min-height: 0; }
   .case-study-grid > .project-card .project-tags { margin-top: 22px; }
 }
+
+
+/* ------------------------------------------------------------------
+   ReaTech-inspired portfolio layout
+   A cleaner corporate structure: restrained blue, generous whitespace,
+   editorial hero, clear section rhythm and consistent project surfaces.
+   ------------------------------------------------------------------ */
+.site-reatech-layout {
+  --container: 1180px;
+}
+.site-reatech-layout body,
+body.site-reatech-layout {
+  background: var(--bg);
+  background-image: none;
+}
+body.site-reatech-layout::before { display: none; }
+.site-reatech-layout .container {
+  width: min(var(--container), calc(100% - 56px));
+}
+.site-reatech-layout .section-padding { padding: 94px 0; }
+.site-reatech-layout .site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 5px 24px rgba(15, 35, 65, .035);
+}
+.site-reatech-layout .navbar { height: 82px; }
+.site-reatech-layout .logo {
+  font-size: 1.72rem;
+  letter-spacing: -1.6px;
+}
+.site-reatech-layout .nav-links { gap: 25px; }
+.site-reatech-layout .nav-links a {
+  font-size: .84rem;
+  color: var(--ink);
+}
+.site-reatech-layout .nav-links .nav-contact {
+  padding: 11px 18px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.site-reatech-layout .theme-toggle {
+  border-radius: 8px;
+  background: transparent;
+}
+.site-reatech-layout .hero {
+  min-height: 620px;
+  padding: 84px 0 32px;
+  background: var(--section-alt);
+  border-bottom: 1px solid var(--line);
+}
+.site-reatech-layout .hero-layout {
+  grid-template-columns: 1.08fr .92fr;
+  gap: clamp(38px, 6vw, 88px);
+}
+.site-reatech-layout .availability {
+  border-radius: 6px;
+  padding: 7px 11px;
+  margin-bottom: 24px;
+}
+.site-reatech-layout .eyebrow,
+.site-reatech-layout .section-label {
+  letter-spacing: 1.7px;
+  font-size: .7rem;
+}
+.site-reatech-layout .hero h1 {
+  max-width: 720px;
+  font-size: clamp(3.8rem, 6.8vw, 6.15rem);
+  line-height: .99;
+  letter-spacing: -5px;
+  margin-bottom: 24px;
+}
+.site-reatech-layout .hero h1 span { color: var(--blue); }
+.site-reatech-layout .hero h2 {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+.site-reatech-layout .hero-description {
+  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.site-reatech-layout .btn {
+  border-radius: 7px;
+  padding: 14px 20px;
+}
+.site-reatech-layout .btn-primary { box-shadow: none; }
+.site-reatech-layout .btn-outline {
+  background: transparent;
+  border-color: var(--line);
+}
+.site-reatech-layout .social-links { gap: 10px; }
+.site-reatech-layout .social-links a {
+  border-radius: 7px;
+  background: transparent;
+}
+.site-reatech-layout .hero-visual {
+  min-height: 440px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+.site-reatech-layout .image-frame {
+  width: min(330px, 72%);
+  padding: 0;
+  border: 8px solid var(--frame-bg);
+  border-radius: 12px;
+  transform: none;
+  box-shadow: var(--shadow-frame);
+}
+.site-reatech-layout .image-frame::before { display: none; }
+.site-reatech-layout .profile-image { border-radius: 5px; }
+.site-reatech-layout .floating-card {
+  left: 5%;
+  bottom: 8%;
+  border-radius: 8px;
+  animation: none;
+}
+.site-reatech-layout .visual-decoration {
+  border-radius: 0;
+  border-color: var(--blue-border);
+  transform: rotate(45deg);
+}
+.site-reatech-layout .decoration-one { width: 210px; height: 210px; }
+.site-reatech-layout .decoration-two { width: 280px; height: 280px; }
+.site-reatech-layout .hero-bottom {
+  margin-top: 34px;
+  letter-spacing: 1.35px;
+}
+.site-reatech-layout .section-heading {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+.site-reatech-layout .section-heading h2,
+.site-reatech-layout .contact-copy h2,
+.site-reatech-layout .hire-copy h2 {
+  font-size: clamp(2.05rem, 3.8vw, 3.15rem);
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+}
+.site-reatech-layout .section-heading h2 span { color: var(--blue); }
+.site-reatech-layout .section-description {
+  max-width: 650px;
+  line-height: 1.8;
+}
+.site-reatech-layout .glass-panel,
+.site-reatech-layout .skill-card,
+.site-reatech-layout .service-card,
+.site-reatech-layout .project-card,
+.site-reatech-layout .repo-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(15, 35, 65, .045);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-reatech-layout .about-main,
+.site-reatech-layout .detail-item { border-radius: 12px; }
+.site-reatech-layout .skills-section,
+.site-reatech-layout .code-section,
+.site-reatech-layout .github-section {
+  background: var(--section-alt);
+  border-block: 1px solid var(--line);
+}
+.site-reatech-layout .skills-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.site-reatech-layout .skill-card {
+  padding: 24px;
+  min-height: 250px;
+}
+.site-reatech-layout .skill-card-top i,
+.site-reatech-layout .service-icon,
+.site-reatech-layout .detail-icon {
+  color: var(--blue);
+}
+.site-reatech-layout .services-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.site-reatech-layout .service-card {
+  min-height: 250px;
+  padding: 28px;
+}
+.site-reatech-layout .service-number {
+  color: var(--blue);
+  font: 700 .8rem 'JetBrains Mono', monospace;
+}
+.site-reatech-layout .service-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  margin: 17px 0;
+}
+.site-reatech-layout .projects-grid { gap: 18px; }
+.site-reatech-layout .project-card { padding: 28px; }
+.site-reatech-layout .project-icon {
+  border-radius: 9px;
+  background: var(--blue-soft);
+}
+.site-reatech-layout .project-link { color: var(--blue); }
+.site-reatech-layout .project-filter {
+  border-radius: 6px;
+}
+.site-reatech-layout .process-grid {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.site-reatech-layout .process-step {
+  padding: 28px 22px;
+}
+.site-reatech-layout .process-step > span {
+  color: var(--blue);
+}
+.site-reatech-layout .editor,
+.site-reatech-layout .terminal-window,
+.site-reatech-layout .github-panel,
+.site-reatech-layout .hire-panel,
+.site-reatech-layout .contact-form {
+  border-radius: 12px;
+}
+.site-reatech-layout .hire-panel {
+  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.site-reatech-layout .footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--line);
+}
+.site-reatech-layout .footer-content { min-height: 94px; }
+.site-reatech-layout .footer .logo { font-size: 1.45rem; }
+
+@media (max-width: 1050px) {
+  .site-reatech-layout .nav-links { gap: 15px; }
+  .site-reatech-layout .nav-links a { font-size: .78rem; }
+  .site-reatech-layout .hero-layout { gap: 34px; }
+  .site-reatech-layout .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .site-reatech-layout .container { width: min(100% - 36px, var(--container)); }
+  .site-reatech-layout .section-padding { padding: 72px 0; }
+  .site-reatech-layout .hero { padding: 52px 0 28px; }
+  .site-reatech-layout .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+  .site-reatech-layout .hero-visual { grid-row: 1; min-height: 330px; }
+  .site-reatech-layout .hero h1 {
+    font-size: clamp(3.4rem, 13vw, 5.2rem);
+    letter-spacing: -3.5px;
+  }
+  .site-reatech-layout .nav-links {
+    background: var(--menu-bg);
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+  }
+  .site-reatech-layout .services-grid,
+  .site-reatech-layout .skills-grid,
+  .site-reatech-layout .process-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .service-card,
+  .site-reatech-layout .skill-card { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .site-reatech-layout .container { width: min(100% - 30px, var(--container)); }
+  .site-reatech-layout .section-padding { padding: 62px 0; }
+  .site-reatech-layout .hero h1 { font-size: clamp(3.1rem, 14vw, 4.5rem); }
+  .site-reatech-layout .hero-visual { min-height: 290px; }
+  .site-reatech-layout .image-frame { width: min(245px, 72%); }
+  .site-reatech-layout .floating-card { left: 3%; bottom: 5%; }
+  .site-reatech-layout .about-layout,
+  .site-reatech-layout .code-layout,
+  .site-reatech-layout .terminal-layout,
+  .site-reatech-layout .contact-layout,
+  .site-reatech-layout .hire-panel { grid-template-columns: 1fr; }
+  .site-reatech-layout .services-grid,
+  .site-reatech-layout .skills-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .project-card { padding: 22px; }
+}
