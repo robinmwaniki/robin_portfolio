@@ -52,7 +52,7 @@ for (const page of caseStudyPages) {
   }
   const pageHtml = readFileSync(pagePath, 'utf8');
   if (!pageHtml.toLowerCase().includes('<!doctype html>')) errors.push('Invalid HTML document: ' + page);
-  if (!/<h1\\b/.test(pageHtml)) errors.push('Missing primary heading: ' + page);
+  if (!/<h1\b/.test(pageHtml)) errors.push('Missing primary heading: ' + page);
   if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
     errors.push('Case study is missing architecture or repository details: ' + page);
   }
