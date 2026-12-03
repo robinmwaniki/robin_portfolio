@@ -183,7 +183,7 @@ if (!existsSync(sitemapPath)) {
   errors.push('Missing sitemap.xml.');
 } else {
   const sitemap = readFileSync(sitemapPath, 'utf8');
-  for (const url of ['https://robin-portfolio.vercel.app/', ...caseStudyPages.map((page) => 'https://robin-portfolio.vercel.app/' + page)]) {
+  for (const url of ['https://robin-portfolio-chi.vercel.app/', ...caseStudyPages.map((page) => 'https://robin-portfolio-chi.vercel.app/' + page)]) {
     if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('Sitemap is missing URL: ' + url);
   }
 }
