@@ -71,7 +71,7 @@ for (const page of caseStudyPages) {
   if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
     errors.push('Case study is missing architecture or repository details: ' + page);
   }
-  const canonical = pageHtml.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i);
+  const canonical = pageHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
   if (!canonical) errors.push('Missing canonical URL: ' + page);
   if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"') || !pageHtml.includes('property="og:image"')) {
     errors.push('Missing Open Graph title, description or image: ' + page);
@@ -81,6 +81,16 @@ for (const page of caseStudyPages) {
   }
   if (!pageHtml.includes('"@type":"CreativeWork"')) errors.push('Missing CreativeWork structured data: ' + page);
   if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
+}
+
+const sitemapPath = resolve(root, 'sitemap.xml');
+if (!existsSync(sitemapPath)) {
+  errors.push('Missing sitemap.xml.');
+} else {
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  for (const url of ['https://robin-portfolio.vercel.app/', ...caseStudyPages.map((page) => 'https://robin-portfolio.vercel.app/' + page)]) {
+    if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('Sitemap is missing URL: ' + url);
+  }
 }
 
 if (errors.length) {
