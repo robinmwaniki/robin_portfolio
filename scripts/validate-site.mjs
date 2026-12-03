@@ -104,6 +104,10 @@ for (const page of caseStudyPages) {
   const pageHtml = readFileSync(pagePath, 'utf8');
   if (!pageHtml.toLowerCase().includes('<!doctype html>')) errors.push('Invalid HTML document: ' + page);
   if (!/<h1\b/.test(pageHtml)) errors.push('Missing primary heading: ' + page);
+  if (!pageHtml.includes('<main id="main-content"')) errors.push('Case study main landmark needs a skip-navigation target: ' + page);
+  if (!pageHtml.includes('<a class="skip-link" href="#main-content">Skip to main content</a>')) {
+    errors.push('Case study needs a keyboard skip link before the page content: ' + page);
+  }
   if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
     errors.push('Case study is missing architecture or repository details: ' + page);
   }
