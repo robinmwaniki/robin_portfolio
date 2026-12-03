@@ -5,6 +5,7 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 ## Features
 
 - Responsive portfolio layout with About, Capabilities, Skills, Projects, Engineering Process, Experience, GitHub and Contact sections.
+- Accessible featured-project filters for backend systems, platforms and web applications.
 - Light and dark themes, including saved theme preference and system-theme support.
 - Mobile navigation and scroll-progress indicator.
 - Scroll-triggered reveal animations and page-loading transition.
