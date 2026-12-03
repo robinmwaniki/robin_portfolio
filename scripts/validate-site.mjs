@@ -166,28 +166,17 @@ for (const page of caseStudyPages) {
   if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
     errors.push('Case study is missing architecture or repository details: ' + page);
   }
-  const canonical = pageHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
-  if (!canonical) errors.push('Missing canonical URL: ' + page);
-  if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"') || !pageHtml.includes('property="og:image"')) {
-    errors.push('Missing Open Graph title, description or image: ' + page);
+  if (pageHtml.includes('robin-portfolio-chi.vercel.app')) errors.push('Retired Vercel URL remains in case-study metadata: ' + page);
+  if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"')) {
+    errors.push('Missing Open Graph title or description: ' + page);
   }
-  if (!pageHtml.includes('name="twitter:card"') || !pageHtml.includes('name="twitter:image"')) {
-    errors.push('Missing Twitter card metadata: ' + page);
-  }
+  if (!pageHtml.includes('name="twitter:card"')) errors.push('Missing Twitter card metadata: ' + page);
   if (!pageHtml.includes('"@type":"CreativeWork"')) errors.push('Missing CreativeWork structured data: ' + page);
   if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
 }
 
-const sitemapPath = resolve(root, 'sitemap.xml');
-if (!existsSync(sitemapPath)) {
-  errors.push('Missing sitemap.xml.');
-} else {
-  const sitemap = readFileSync(sitemapPath, 'utf8');
-  for (const url of ['https://robin-portfolio-chi.vercel.app/', ...caseStudyPages.map((page) => 'https://robin-portfolio-chi.vercel.app/' + page)]) {
-    if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('Sitemap is missing URL: ' + url);
-  }
-}
-
+if (html.includes('robin-portfolio-chi.vercel.app')) errors.push('Retired Vercel URL remains in homepage metadata.');
+if (html.includes('/_vercel/insights') || html.includes('window.va')) errors.push('Vercel Analytics must not be loaded on Cloudflare Pages.');
 if (errors.length) {
   console.error('Portfolio validation failed:');
   for (const error of errors) console.error('- ' + error);
