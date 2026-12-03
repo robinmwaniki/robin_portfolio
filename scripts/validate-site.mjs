@@ -4,18 +4,18 @@ import { resolve } from 'node:path';
 const root = process.cwd();
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 const requiredIds = ['home', 'about', 'services', 'skills', 'projects', 'process', 'experience', 'contact'];
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const errors = [];
 
 for (const id of requiredIds) {
-  if (!idSet.has(id)) errors.push(`Missing required section id: #${id}`);
+  if (!idSet.has(id)) errors.push(\`Missing required section id: #\${id}\`);
 }
 
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-for (const id of new Set(duplicates)) errors.push(`Duplicate HTML id: ${id}`);
+for (const id of new Set(duplicates)) errors.push(\`Duplicate HTML id: \${id}\`);
 
-const references = [...html.matchAll(/\\b(?:href|src)=["']([^"']*)["']/g)].map((match) => match[1]);
+const references = [...html.matchAll(/\b(?:href|src)=["']([^"']*)["']/g)].map((match) => match[1]);
 for (const reference of references) {
   if (!reference) {
     errors.push('Found an empty href/src attribute.');
@@ -23,25 +23,25 @@ for (const reference of references) {
   }
 
   if (reference.startsWith('#')) {
-    if (!idSet.has(reference.slice(1))) errors.push(`Broken in-page link: ${reference}`);
+    if (!idSet.has(reference.slice(1))) errors.push(\`Broken in-page link: \${reference}\`);
     continue;
   }
 
-  if (/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|\\/)/i.test(reference)) continue;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(reference)) continue;
 
   const localPath = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
   if (localPath && !existsSync(resolve(root, localPath))) {
-    errors.push(`Missing local asset: ${reference}`);
+    errors.push(\`Missing local asset: \${reference}\`);
   }
 }
 
 for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Employee Management System']) {
-  if (!html.includes(requiredText)) errors.push(`Missing expected portfolio content: ${requiredText}`);
+  if (!html.includes(requiredText)) errors.push(\`Missing expected portfolio content: \${requiredText}\`);
 }
 
 if (errors.length) {
   console.error('Portfolio validation failed:');
-  for (const error of errors) console.error(`- ${error}`);
+  for (const error of errors) console.error(\`- \${error}\`);
   process.exitCode = 1;
 } else {
   console.log('Portfolio validation passed: required sections, unique IDs, links and local assets are present.');
