@@ -91,17 +91,29 @@
     if (!navLinks) return;
     const open = navLinks.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     menuToggle.innerHTML = open
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
+      ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
   });
   $$('.nav-links a').forEach(link =>
     link.addEventListener('click', () => {
       navLinks?.classList.remove('open');
       menuToggle?.setAttribute('aria-expanded', 'false');
-      if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      menuToggle?.setAttribute('aria-label', 'Open navigation');
+      if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     })
   );
+
+  // Allow keyboard users to dismiss the mobile navigation and return focus.
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !navLinks?.classList.contains('open')) return;
+    navLinks.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Open navigation');
+    if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    menuToggle?.focus();
+  });
 
   // Reveal sections when they enter the viewport.
   const revealItems = $$('.reveal');
