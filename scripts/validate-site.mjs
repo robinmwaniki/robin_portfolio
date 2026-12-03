@@ -42,10 +42,10 @@ for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Emplo
 
 
 const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((match) => match[1]);
-if (!clientScript.includes("const projectFilters = $('[data-project-filter]')")) {
+if (!clientScript.includes("const projectFilters = $$('[data-project-filter]')")) {
   errors.push('Project filters must use querySelectorAll through the $ helper.');
 }
-if (!clientScript.includes("const projectCards = $('[data-project-category]')")) {
+if (!clientScript.includes("const projectCards = $$('[data-project-category]')")) {
   errors.push('Project cards must use querySelectorAll through the $ helper.');
 }
 const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)].map((match) => match[1]);
