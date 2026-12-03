@@ -70,8 +70,8 @@ Recommended Cloudflare Pages settings:
 - **Production branch:** `master` (publish production only after the portfolio is ready)
 - **Preview branch:** `develop` (review changes without replacing production)
 - **Build command:** leave blank
-- **Build output directory:** `/` (repository root)
-- **Root directory:** `/`
+- **Build output directory:** `.` (repository root)
+- **Root directory:** `/` (repository root)
 - **Environment variables:** none required for the static site
 
 Connect the GitHub repository to Cloudflare Pages and use the settings above. Add the final custom domain in Cloudflare Pages before restoring canonical URLs, absolute social-preview image URLs, and the production XML sitemap. Do not use the retired Vercel URL.
