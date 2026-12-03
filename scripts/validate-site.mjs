@@ -71,6 +71,15 @@ for (const page of caseStudyPages) {
   if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
     errors.push('Case study is missing architecture or repository details: ' + page);
   }
+  const canonical = pageHtml.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i);
+  if (!canonical) errors.push('Missing canonical URL: ' + page);
+  if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"') || !pageHtml.includes('property="og:image"')) {
+    errors.push('Missing Open Graph title, description or image: ' + page);
+  }
+  if (!pageHtml.includes('name="twitter:card"') || !pageHtml.includes('name="twitter:image"')) {
+    errors.push('Missing Twitter card metadata: ' + page);
+  }
+  if (!pageHtml.includes('"@type":"CreativeWork"')) errors.push('Missing CreativeWork structured data: ' + page);
   if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
 }
 
