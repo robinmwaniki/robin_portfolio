@@ -39,6 +39,21 @@ for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Emplo
   if (!html.includes(requiredText)) errors.push('Missing expected portfolio content: ' + requiredText);
 }
 
+
+const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((match) => match[1]);
+const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)].map((match) => match[1]);
+const allowedCategories = new Set(['platform', 'backend', 'web-app']);
+
+if (!html.includes('id="projectFilterStatus"')) errors.push('Missing live project-filter status region.');
+if (!html.includes('aria-label="Filter projects by category"')) errors.push('Project filters need an accessible group label.');
+if (filterButtons.length !== 4 || !filterButtons.includes('all')) {
+  errors.push('Expected four project filter buttons, including the all-projects filter.');
+}
+if (projectCategories.length !== 3) errors.push('Expected three featured project cards with filter categories.');
+for (const category of projectCategories) {
+  if (!allowedCategories.has(category)) errors.push('Unknown project category: ' + category);
+}
+
 if (errors.length) {
   console.error('Portfolio validation failed:');
   for (const error of errors) console.error('- ' + error);
