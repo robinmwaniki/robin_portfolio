@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 
 const root = process.cwd();
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
@@ -23,6 +23,14 @@ for (const image of imageTags) {
 const profileImage = imageTags.find((image) => image.includes('class="profile-image"'));
 if (!profileImage || !profileImage.includes('fetchpriority="high"') || !profileImage.includes('decoding="async"')) {
   errors.push('The above-the-fold profile image must prioritize fetching and decode asynchronously.');
+}
+
+const indexNewTabLinks = [...html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
+for (const link of indexNewTabLinks) {
+  const rel = link.match(/\\brel=["']([^"']*)["']/i)?.[1]?.split(/\\s+/) || [];
+  if (!rel.includes('noopener') || !rel.includes('noreferrer')) {
+    errors.push('External links opening new tabs must include noopener noreferrer.');
+  }
 }
 
 const references = [...html.matchAll(/\b(?:href|src)=["']([^"']*)["']/g)].map((match) => match[1]);
@@ -78,6 +86,10 @@ if (!html.includes('aria-controls="navLinks"')) errors.push('Mobile navigation t
 if (!html.includes('aria-expanded="false"')) errors.push('Mobile navigation toggle must expose its collapsed state.');
 if (!clientScript.includes("event.key !== 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
 if (!clientScript.includes("menuToggle?.focus()")) errors.push('Escape-key dismissal must return focus to the navigation toggle.');
+if (!clientScript.includes('function closeNavigation(')) errors.push('Mobile navigation must share one consistent close routine.');
+if (!clientScript.includes("navLinks.querySelector('a')?.focus()")) errors.push('Opening the mobile navigation must move focus to its first link.');
+if (!clientScript.includes("document.addEventListener('pointerdown'")) errors.push('Mobile navigation must close after outside pointer interaction.');
+if (!clientScript.includes("document.addEventListener('focusin'")) errors.push('Mobile navigation must close when keyboard focus leaves the menu.');
 if (!clientScript.includes("window.matchMedia('(prefers-reduced-motion: reduce)')")) {
   errors.push('JavaScript interactions must detect the reduced-motion preference.');
 }
@@ -112,6 +124,40 @@ for (const page of caseStudyPages) {
   }
   const pageHtml = readFileSync(pagePath, 'utf8');
   if (!pageHtml.toLowerCase().includes('<!doctype html>')) errors.push('Invalid HTML document: ' + page);
+
+  const pageIds = [...pageHtml.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const pageIdSet = new Set(pageIds);
+  if (pageIds.length !== pageIdSet.size) errors.push('Duplicate HTML id in case study: ' + page);
+
+  const pageImages = [...pageHtml.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+  for (const image of pageImages) {
+    if (!/\\balt=["'][^"']*["']/i.test(image)) errors.push('Case-study images must have alt text: ' + page);
+  }
+
+  const pageReferences = [...pageHtml.matchAll(/\\b(?:href|src)=["']([^"']*)["']/gi)].map((match) => match[1]);
+  for (const reference of pageReferences) {
+    if (!reference) {
+      errors.push('Empty href/src attribute in case study: ' + page);
+      continue;
+    }
+    if (reference.startsWith('#')) {
+      if (!pageIdSet.has(reference.slice(1))) errors.push('Broken in-page link in case study: ' + page + ' -> ' + reference);
+      continue;
+    }
+    if (/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|\\/)/i.test(reference)) continue;
+    const localPath = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
+    if (localPath && !existsSync(resolve(dirname(pagePath), localPath))) {
+      errors.push('Missing local case-study asset: ' + page + ' -> ' + reference);
+    }
+  }
+
+  const pageNewTabLinks = [...pageHtml.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
+  for (const link of pageNewTabLinks) {
+    const rel = link.match(/\\brel=["']([^"']*)["']/i)?.[1]?.split(/\\s+/) || [];
+    if (!rel.includes('noopener') || !rel.includes('noreferrer')) {
+      errors.push('External links opening new tabs must include noopener noreferrer: ' + page);
+    }
+  }
   if (!/<h1\b/.test(pageHtml)) errors.push('Missing primary heading: ' + page);
   if (!pageHtml.includes('<main id="main-content"')) errors.push('Case study main landmark needs a skip-navigation target: ' + page);
   if (!pageHtml.includes('<a class="skip-link" href="#main-content">Skip to main content</a>')) {
