@@ -3202,3 +3202,106 @@ body.site-reatech-layout::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .site-reatech-layout .detail-item { transition: none; }
 }
+
+
+/* Technical expertise: structured capability grid. */
+.site-reatech-layout #skills .section-heading {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+.site-reatech-layout .skills-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.site-reatech-layout .skill-card {
+  position: relative;
+  min-height: 218px;
+  padding: clamp(23px, 3vw, 32px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.site-reatech-layout .skill-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+  opacity: 0;
+  transform: scaleX(.25);
+  transform-origin: left;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.site-reatech-layout .skill-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-border);
+}
+.site-reatech-layout .skill-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.site-reatech-layout .skill-card-top {
+  color: var(--blue);
+  font-size: 1.05rem;
+}
+.site-reatech-layout .skill-card-top > i {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--blue-soft);
+}
+.site-reatech-layout .skill-card-top span {
+  color: var(--subtle);
+  font-size: .68rem;
+}
+.site-reatech-layout .skill-card h3 {
+  margin: 22px 0 8px;
+  color: var(--ink);
+  font: 600 1.12rem/1.35 'Space Grotesk', sans-serif;
+  letter-spacing: -.025em;
+}
+.site-reatech-layout .skill-card p {
+  max-width: 470px;
+  margin-bottom: 19px;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.75;
+}
+.site-reatech-layout .skill-tags { gap: 7px; }
+.site-reatech-layout .skill-tags span {
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: .66rem;
+  font-weight: 600;
+}
+.site-reatech-layout .stack-overview {
+  margin-top: 16px;
+  padding: 21px 23px;
+  border-radius: 10px;
+  background: var(--section-alt);
+}
+.site-reatech-layout .learning-strip {
+  margin-top: 14px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.site-reatech-layout .learning-chip {
+  border-radius: 5px;
+  font-size: .75rem;
+}
+@media (max-width: 760px) {
+  .site-reatech-layout .skills-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .skill-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-reatech-layout .skill-card,
+  .site-reatech-layout .skill-card::after { transition: none; }
+}
