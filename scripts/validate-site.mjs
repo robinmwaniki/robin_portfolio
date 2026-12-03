@@ -84,7 +84,7 @@ if (!/id="senderEmail"[^>]*autocomplete="email"/.test(html)) {
 }
 if (!html.includes('aria-controls="navLinks"')) errors.push('Mobile navigation toggle must identify its controlled navigation element.');
 if (!html.includes('aria-expanded="false"')) errors.push('Mobile navigation toggle must expose its collapsed state.');
-if (!clientScript.includes("event.key !== 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
+if (!clientScript.includes("event.key === 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
 if (!clientScript.includes("menuToggle?.focus()")) errors.push('Escape-key dismissal must return focus to the navigation toggle.');
 if (!clientScript.includes('function closeNavigation(')) errors.push('Mobile navigation must share one consistent close routine.');
 if (!clientScript.includes("navLinks.querySelector('a')?.focus()")) errors.push('Opening the mobile navigation must move focus to its first link.');
