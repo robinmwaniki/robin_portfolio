@@ -15,7 +15,7 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 - Dedicated project case studies with architecture summaries, implementation decisions, development status and source repository links.
 - Direct contact and opportunity links; add a current CV PDF under `assets/` before restoring a CV download link.
 - Web3Forms contact form interface (submission credentials and delivery should be verified on the deployed domain).
-- SEO metadata, Open Graph and Twitter card metadata, and Person structured data.
+- Page-specific SEO metadata, canonical URLs, Open Graph and Twitter cards for the homepage and case studies, plus Person and CreativeWork structured data.\n- XML sitemap covering the homepage and all featured case-study pages, referenced by `robots.txt`.
 - Custom not-found page and crawler files where included in the repository.
 - Vercel Web Analytics integration.
 
