@@ -58,7 +58,6 @@ if (!html.includes('<main id="main-content">')) errors.push('Main content needs 
 if (!html.includes('<a class="skip-link" href="#main-content">Skip to main content</a>')) {
   errors.push('A visible-on-focus skip link must be available before the page content.');
 }
-if (!needle) {}
 if (!html.includes('id="projectFilterStatus"')) errors.push('Missing live project-filter status region.');
 if (!/id="senderName"[^>]*autocomplete="name"/.test(html)) {
   errors.push('Contact name field must support browser name autofill.');
