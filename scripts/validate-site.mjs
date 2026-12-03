@@ -25,9 +25,9 @@ if (!profileImage || !profileImage.includes('fetchpriority="high"') || !profileI
   errors.push('The above-the-fold profile image must prioritize fetching and decode asynchronously.');
 }
 
-const indexNewTabLinks = [...html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
+const indexNewTabLinks = [...html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
 for (const link of indexNewTabLinks) {
-  const rel = link.match(/\\brel=["']([^"']*)["']/i)?.[1]?.split(/\\s+/) || [];
+  const rel = link.match(/\brel=["']([^"']*)["']/i)?.[1]?.split(/\s+/) || [];
   if (!rel.includes('noopener') || !rel.includes('noreferrer')) {
     errors.push('External links opening new tabs must include noopener noreferrer.');
   }
@@ -125,16 +125,16 @@ for (const page of caseStudyPages) {
   const pageHtml = readFileSync(pagePath, 'utf8');
   if (!pageHtml.toLowerCase().includes('<!doctype html>')) errors.push('Invalid HTML document: ' + page);
 
-  const pageIds = [...pageHtml.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const pageIds = [...pageHtml.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
   const pageIdSet = new Set(pageIds);
   if (pageIds.length !== pageIdSet.size) errors.push('Duplicate HTML id in case study: ' + page);
 
-  const pageImages = [...pageHtml.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+  const pageImages = [...pageHtml.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
   for (const image of pageImages) {
-    if (!/\\balt=["'][^"']*["']/i.test(image)) errors.push('Case-study images must have alt text: ' + page);
+    if (!/\balt=["'][^"']*["']/i.test(image)) errors.push('Case-study images must have alt text: ' + page);
   }
 
-  const pageReferences = [...pageHtml.matchAll(/\\b(?:href|src)=["']([^"']*)["']/gi)].map((match) => match[1]);
+  const pageReferences = [...pageHtml.matchAll(/\b(?:href|src)=["']([^"']*)["']/gi)].map((match) => match[1]);
   for (const reference of pageReferences) {
     if (!reference) {
       errors.push('Empty href/src attribute in case study: ' + page);
@@ -144,16 +144,16 @@ for (const page of caseStudyPages) {
       if (!pageIdSet.has(reference.slice(1))) errors.push('Broken in-page link in case study: ' + page + ' -> ' + reference);
       continue;
     }
-    if (/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|\\/)/i.test(reference)) continue;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(reference)) continue;
     const localPath = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
     if (localPath && !existsSync(resolve(dirname(pagePath), localPath))) {
       errors.push('Missing local case-study asset: ' + page + ' -> ' + reference);
     }
   }
 
-  const pageNewTabLinks = [...pageHtml.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
+  const pageNewTabLinks = [...pageHtml.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)].map((match) => match[0]);
   for (const link of pageNewTabLinks) {
-    const rel = link.match(/\\brel=["']([^"']*)["']/i)?.[1]?.split(/\\s+/) || [];
+    const rel = link.match(/\brel=["']([^"']*)["']/i)?.[1]?.split(/\s+/) || [];
     if (!rel.includes('noopener') || !rel.includes('noreferrer')) {
       errors.push('External links opening new tabs must include noopener noreferrer: ' + page);
     }
