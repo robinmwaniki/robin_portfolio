@@ -137,6 +137,39 @@
   typeCode();
   $('#replayCode')?.addEventListener('click', typeCode);
 
+  // Filter featured projects without removing them from the document.
+  const projectFilters = $('[data-project-filter]');
+  const projectCards = $('[data-project-category]');
+  const projectFilterStatus = $('#projectFilterStatus');
+
+  function applyProjectFilter(category) {
+    let visibleCount = 0;
+
+    projectFilters.forEach(button => {
+      const active = button.dataset.projectFilter === category;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    projectCards.forEach(card => {
+      const visible = category === 'all' || card.dataset.projectCategory === category;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (projectFilterStatus) {
+      projectFilterStatus.textContent = category === 'all'
+        ? `Showing all ${visibleCount} projects`
+        : `Showing ${visibleCount} ${category.replace('-', ' ')} project${visibleCount === 1 ? '' : 's'}`;
+    }
+  }
+
+  projectFilters.forEach(button => {
+    button.addEventListener('click', () => {
+      applyProjectFilter(button.dataset.projectFilter || 'all');
+    });
+  });
+
   // GitHub public profile and repository data.
   const username = 'robinmwaniki';
   const repoGrid = $('#repoGrid');
@@ -230,7 +263,7 @@
     about: 'I am Robin Mwaniki, a Computer Science diploma graduate and software developer based in Nairobi, Kenya. I focus on Java, Spring Boot and backend application development.',
     skills: 'Java · Spring Boot · REST APIs · Spring Data JPA · PostgreSQL · MySQL · PHP · HTML · CSS · Git · Maven · Docker · Postman · JUnit.',
     experience: 'Continuing as a Developer Intern at Data Integrated Limited from August 2026 after completing my industrial attachment there (May–August 2026). My experience includes backend development, CRM REST endpoints, Spring Data JPA, PostgreSQL, JUnit and Postman.',
-    projects: 'Featured projects: Employee Management System, Smart Attachment & Internship Management Platform, and Student Finance Management System. Scroll to the Projects section or type github to browse source repositories.',
+    projects: 'Featured projects: FaceAttend (attendance platform foundation), Employee Management System (Spring Boot backend), and Student Finance Manager (Laravel/PostgreSQL modernisation). Scroll to the Projects section or type github to browse source repositories.',
     contact: 'Email: robinmwaniki3@gmail.com | WhatsApp: +254 110 628 542. Use the contact form near the bottom of this page.',
     github: 'Opening github.com/robinmwaniki in a new tab.'
   };
