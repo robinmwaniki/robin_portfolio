@@ -90,32 +90,49 @@
   // Mobile navigation.
   const menuToggle = $('#menuToggle');
   const navLinks = $('#navLinks');
-  menuToggle?.addEventListener('click', () => {
-    if (!navLinks) return;
-    const open = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menuToggle.innerHTML = open
-      ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
-      : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-  });
-  $$('.nav-links a').forEach(link =>
-    link.addEventListener('click', () => {
-      navLinks?.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      menuToggle?.setAttribute('aria-label', 'Open navigation');
-      if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-    })
-  );
-
-  // Allow keyboard users to dismiss the mobile navigation and return focus.
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !navLinks?.classList.contains('open')) return;
+  function closeNavigation({ returnFocus = false } = {}) {
+    if (!navLinks?.classList.contains('open')) return;
     navLinks.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
     menuToggle?.setAttribute('aria-label', 'Open navigation');
     if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-    menuToggle?.focus();
+    if (returnFocus) menuToggle?.focus();
+  }
+
+  menuToggle?.addEventListener('click', () => {
+    if (!navLinks) return;
+    const open = !navLinks.classList.contains('open');
+    if (open) {
+      navLinks.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close navigation');
+      menuToggle.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      navLinks.querySelector('a')?.focus();
+    } else {
+      closeNavigation({ returnFocus: true });
+    }
+  });
+
+  $('.nav-links a').forEach(link =>
+    link.addEventListener('click', () => closeNavigation())
+  );
+
+  // Dismiss the mobile menu when focus or pointer interaction moves outside it.
+  document.addEventListener('pointerdown', event => {
+    if (!navLinks?.classList.contains('open')) return;
+    if (navLinks.contains(event.target) || menuToggle?.contains(event.target)) return;
+    closeNavigation();
+  });
+
+  document.addEventListener('focusin', event => {
+    if (!navLinks?.classList.contains('open')) return;
+    if (navLinks.contains(event.target) || menuToggle?.contains(event.target)) return;
+    closeNavigation();
+  });
+
+  // Escape closes the menu and returns keyboard focus to its toggle.
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeNavigation({ returnFocus: true });
   });
 
   // Reveal sections when they enter the viewport.
