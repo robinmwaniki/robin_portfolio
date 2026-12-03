@@ -1657,7 +1657,7 @@ button { font-family: inherit; }
   --header-bg: rgba(255,255,255,.94);
   --header-border: #e8ebf0;
   --menu-bg: #ffffff;
-  --footer-bg: #101828;
+  --footer-bg: #f0f3f8;
   --section-alt: #f0f3f8;
   --section-alt-border: #e6eaf1;
   --chip-bg: #f1f4f9;
@@ -1968,29 +1968,47 @@ main { display: flex; flex-direction: column; }
 .detail-item { border-radius: 10px; box-shadow: none; }
 .editor, .terminal { border-radius: 12px; box-shadow: var(--shadow); }
 
-/* Contact is the high-contrast closing panel. */
+/* Closing opportunity panel follows the active theme like every other surface. */
 .hire-panel {
   padding: clamp(30px, 5vw, 58px);
-  border: 0; border-radius: 16px;
-  background: #111d35; color: #fff;
-  box-shadow: 0 24px 60px rgba(16,24,40,.16);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-frame);
 }
-.hire-panel .availability { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #d8e2f3; }
-.hire-panel .section-label { color: #9bb8ff; }
-.hire-panel h2, .hire-panel h2 span { color: #fff; }
-.hire-panel p { color: #c1cde0; }
-.hire-item { border-color: rgba(255,255,255,.14); }
-.hire-item strong { color: #fff; }
-.hire-item small, .hire-item span, .hire-item i { color: #b8c7df; }
-.hire-panel .btn-outline { color: #fff; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); }
+.hire-panel .availability {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+.hire-panel .section-label { color: var(--blue); }
+.hire-panel h2, .hire-panel h2 span { color: var(--ink); }
+.hire-panel h2 span { color: var(--blue); }
+.hire-panel p { color: var(--muted); }
+.hire-item { border-color: var(--line); }
+.hire-item strong { color: var(--ink); }
+.hire-item small, .hire-item span { color: var(--muted); }
+.hire-item i { color: var(--blue); }
+.hire-panel .btn-outline {
+  color: var(--ink);
+  border-color: var(--outline-btn-border);
+  background: var(--outline-btn-bg);
+}
+.hire-panel .btn-outline:hover {
+  color: var(--blue);
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
 .contact-section { background: var(--section-alt); }
 .contact-form { border-radius: 12px; box-shadow: none; }
 .contact-copy h2 { font: 700 clamp(2.1rem,4vw,3.2rem)/1.1 'Space Grotesk',sans-serif; letter-spacing: -.05em; }
 .contact-form input, .contact-form textarea { border-radius: 7px; }
 .form-submit { border-radius: 7px; }
-.footer { background: var(--footer-bg); color: #c7d2e3; }
-.footer .logo { color: #fff; }
-.footer p, .back-to-top { color: #b4c1d5; }
+.footer { background: var(--footer-bg); color: var(--muted); border-top: 1px solid var(--line); }
+.footer .logo { color: var(--ink); }
+.footer p, .back-to-top { color: var(--muted); }
+.back-to-top:hover { color: var(--blue); }
 
 /* Motion is subtle; reduced-motion behaviour remains respected. */
 .reveal { transform: translateY(14px); transition-duration: .45s; }
