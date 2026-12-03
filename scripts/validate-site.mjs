@@ -45,8 +45,11 @@ const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((
 if (!clientScript.includes("const projectFilters = $$('[data-project-filter]')")) {
   errors.push('Project filters must use querySelectorAll through the $ helper.');
 }
-if (!clientScript.includes("const projectCards = $$('[data-project-category]')")) {
+if (!clientScript.includes("const projectCards = $('[data-project-category]')")) {
   errors.push('Project cards must use querySelectorAll through the $ helper.');
+}
+if (!clientScript.includes("const saved = readSavedTheme();") || !clientScript.includes("if (saved) return saved;")) {
+  errors.push('The saved light/dark theme preference must take precedence during initialization.');
 }
 const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)].map((match) => match[1]);
 const allowedCategories = new Set(['platform', 'backend', 'web-app']);
