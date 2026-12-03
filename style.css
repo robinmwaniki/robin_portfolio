@@ -2965,3 +2965,126 @@ body.site-reatech-layout::before { display: none; }
   .site-reatech-layout .floating-card { left: 1%; bottom: 4%; }
   .site-reatech-layout .hero h1 { font-size: clamp(3rem, 13.5vw, 4.1rem); }
 }
+
+
+/* Services refinement: editorial capability cards with clearer hierarchy. */
+.site-reatech-layout .services-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--section-alt);
+}
+.site-reatech-layout .services-section .section-heading {
+  max-width: 790px;
+  margin-bottom: 38px;
+}
+.site-reatech-layout .services-section .section-heading h2 {
+  max-width: 700px;
+  letter-spacing: -.055em;
+}
+.site-reatech-layout .services-section .section-description {
+  max-width: 560px;
+  line-height: 1.85;
+}
+.site-reatech-layout .services-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.site-reatech-layout .service-card {
+  min-height: 235px;
+  padding: 30px 32px 28px;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 20px;
+  align-content: start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: none;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.site-reatech-layout .service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .22s ease;
+}
+.site-reatech-layout .service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue-border);
+  background: var(--surface);
+}
+.site-reatech-layout .service-card:hover::before { transform: scaleY(1); }
+.site-reatech-layout .service-number {
+  top: 24px;
+  right: 25px;
+  color: var(--subtle);
+  font: 600 .68rem 'JetBrains Mono', monospace;
+}
+.site-reatech-layout .service-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 1.05rem;
+}
+.site-reatech-layout .service-card h3 {
+  grid-column: 2;
+  margin: 2px 36px 9px 0;
+  color: var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+.site-reatech-layout .service-card p {
+  grid-column: 2;
+  margin: 0 0 20px;
+  max-width: 510px;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.8;
+}
+.site-reatech-layout .service-tags {
+  grid-column: 2;
+  align-self: end;
+  gap: 7px;
+}
+.site-reatech-layout .service-tags span {
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: .64rem;
+  letter-spacing: .01em;
+}
+@media (max-width: 760px) {
+  .site-reatech-layout .services-grid { gap: 12px; }
+  .site-reatech-layout .service-card {
+    min-height: 0;
+    padding: 24px 22px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .site-reatech-layout .service-icon { width: 42px; height: 42px; }
+  .site-reatech-layout .service-card h3 { font-size: 1rem; }
+}
+@media (max-width: 560px) {
+  .site-reatech-layout .services-section .section-heading { margin-bottom: 28px; }
+  .site-reatech-layout .services-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .service-card {
+    padding: 24px 22px;
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+  .site-reatech-layout .service-card p { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-reatech-layout .service-card,
+  .site-reatech-layout .service-card::before { transition: none; }
+}
