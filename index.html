@@ -48,7 +48,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"Robin Mwaniki","jobTitle":"Software Developer","email":"robinmwaniki3@gmail.com","url":"https://robin-portfolio.vercel.app/","sameAs":["https://github.com/robinmwaniki","https://www.linkedin.com/in/robin-mwaniki-a55598339","https://www.instagram.com/_.r.ob.in._"],"address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"knowsAbout":["Java","Spring Boot","REST APIs","PostgreSQL","MySQL","Docker","React"]}
   </script>
 </head>
-<body>
+<body class="site-reatech-layout">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="page-loader" id="pageLoader" aria-label="Loading portfolio">
     <div class="loader-mark">r<span>.</span></div>
@@ -61,14 +61,12 @@
       <a href="#home" class="logo">robin<span>.</span></a>
       <div class="nav-right">
         <div class="nav-links" id="navLinks">
-          <a href="#projects">Projects</a>
           <a href="#services">What I build</a>
-          <a href="#skills">Skills</a>
-          <a href="#process">Process</a>
-          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
           <a href="#about">About</a>
-          <a href="#github">GitHub</a>
-          <a href="#contact" class="nav-contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a href="#skills">Expertise</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact" class="nav-contact">Get in touch <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i></button>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
@@ -77,16 +75,18 @@
   </header>
 
   <main id="main-content">
-    <section class="hero section-padding" id="home">
+    
+
+<section class="hero section-padding" id="home">
       <div class="container hero-layout">
         <div class="hero-content reveal">
           <div class="availability"><span class="status-dot"></span> Developer Intern · Data Integrated Limited</div>
-          <p class="eyebrow">SOFTWARE DEVELOPER · NAIROBI, KENYA</p>
-          <h1>Robin<br><span>Mwaniki.</span></h1>
-          <h2>Java &amp; Backend Developer <span class="role-divider">/</span> Software Engineer</h2>
-          <p class="hero-description">I build dependable backend services, REST APIs and practical applications that solve real problems. My work centres on Java, Spring Boot, thoughtful system design and maintainable software.</p>
+          <p class="eyebrow">JAVA &amp; BACKEND DEVELOPER · NAIROBI, KENYA</p>
+          <h1>Building<br><span>software that works.</span></h1>
+          <h2>Hi, I’m Robin Mwaniki — Software Developer</h2>
+          <p class="hero-description">I design and build dependable backend services, REST APIs and practical applications. My focus is Java, Spring Boot, thoughtful system design and maintainable software that solves real problems.</p>
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#projects" class="btn btn-primary">View selected projects <i class="fa-solid fa-arrow-right"></i></a>
             <a href="#contact" class="btn btn-outline">Let’s connect <i class="fa-solid fa-arrow-right"></i></a>
           </div>
           <div class="social-links">
@@ -110,45 +110,7 @@
       <div class="hero-bottom container"><span>BASED IN KENYA</span><span class="hero-line"></span><span>BUILDING WITH PURPOSE</span></div>
     </section>
 
-    <section class="section section-padding" id="about">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-label">ABOUT ME</p><h2>Building software with <span>purpose.</span></h2></div>
-        <div class="about-layout">
-          <div class="about-main glass-panel reveal">
-            <p class="about-lead">I'm a Computer Science diploma graduate from Zetech University with practical experience in backend software development.</p>
-            <p>My development journey has given me hands-on experience with Java, Spring Boot, REST API development, relational databases and software testing. After completing my industrial attachment at Data Integrated Limited, I continued with the company as a Developer Intern, contributing to backend application work and collaborating with a software development team.</p>
-            <p>I enjoy understanding how systems work behind the scenes, designing maintainable services and improving the reliability of applications through testing, clear architecture and continuous learning.</p>
-          </div>
-          <div class="about-details">
-            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><strong>Diploma in Computer Science</strong><span>Zetech University · 2024–2026</span></div></div>
-            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-laptop-code"></i></span><div><small>PRIMARY FOCUS</small><strong>Backend Development</strong><span>Java &amp; Spring Boot</span></div></div>
-            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>LOCATION</small><strong>Nairobi, Kenya</strong><span>Open to professional opportunities</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-padding skills-section" id="skills">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-label">TECHNICAL EXPERTISE</p><h2>Tools I work <span>with.</span></h2><p class="section-description">Technologies and tools I use to build, test and maintain software.</p></div>
-        <div class="skills-grid">
-          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-code"></i><span>01</span></div><h3>Programming</h3><p>Languages I use to develop applications and implement software logic.</p><div class="skill-tags"><span>Java</span><span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
-          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-server"></i><span>02</span></div><h3>Backend Development</h3><p>Building application logic, backend services and API integrations.</p><div class="skill-tags"><span>Spring Boot</span><span>REST APIs</span><span>Spring Data JPA</span><span>Spring Security</span></div></article>
-          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-database"></i><span>03</span></div><h3>Databases</h3><p>Working with relational databases and application data persistence.</p><div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span></div></article>
-          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-screwdriver-wrench"></i><span>04</span></div><h3>Development Tools</h3><p>Tools that support testing, builds, collaboration and development workflows.</p><div class="skill-tags"><span>Git</span><span>Maven</span><span>Docker</span><span>Postman</span><span>JUnit</span></div></article>
-        </div>
-
-        <div class="learning-strip glass-panel reveal">
-          <span class="learning-label"><span class="status-dot"></span> CURRENTLY LEARNING</span>
-          <div class="learning-items">
-            <span class="learning-chip"><i class="fa-brands fa-react"></i> React</span>
-            <span class="learning-chip"><i class="fa-solid fa-database"></i> Database Management</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-padding services-section" id="services">
+<section class="section section-padding services-section" id="services">
       <div class="container">
         <div class="section-heading reveal">
           <p class="section-label">WHAT I BUILD</p>
@@ -188,43 +150,7 @@
       </div>
     </section>
 
-    <section class="section section-padding code-section" id="code">
-      <div class="container code-layout">
-        <div class="section-heading reveal">
-          <p class="section-label">DEVELOPER TOOLKIT</p>
-          <h2>A little look at how I <span>build.</span></h2>
-          <p class="section-description">A small Spring Boot example, typed out to reflect the backend work I enjoy.</p>
-          <div class="code-caption"><span class="status-dot"></span> Java · Spring Boot · REST API</div>
-        </div>
-        <div class="editor glass-panel reveal">
-          <div class="editor-top">
-            <div class="editor-dots"><i></i><i></i><i></i></div>
-            <span>GreetingController.java</span>
-            <button id="replayCode" type="button" aria-label="Replay code animation"><i class="fa-solid fa-rotate-right"></i></button>
-          </div>
-          <pre class="code-window"><code id="codeTyping" aria-label="Animated Java code"></code><span class="typing-cursor"></span></pre>
-          <div class="editor-footer"><span><i class="fa-solid fa-circle-check"></i> Example REST controller</span><span>Java 21</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-padding process-section" id="process">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-label">HOW I APPROACH A BUILD</p>
-          <h2>A practical path from idea to <span>implementation.</span></h2>
-          <p class="section-description">A clear engineering workflow keeps the problem, implementation and quality checks connected.</p>
-        </div>
-        <div class="process-grid">
-          <article class="process-step reveal"><span>01</span><i class="fa-regular fa-compass"></i><h3>Understand</h3><p>Clarify the user need, constraints, requirements and expected outcome before choosing an implementation.</p></article>
-          <article class="process-step reveal"><span>02</span><i class="fa-solid fa-diagram-project"></i><h3>Design</h3><p>Shape the application structure, data model, API boundaries and security responsibilities.</p></article>
-          <article class="process-step reveal"><span>03</span><i class="fa-solid fa-code"></i><h3>Build</h3><p>Implement focused features with readable code, version control and documented decisions.</p></article>
-          <article class="process-step reveal"><span>04</span><i class="fa-solid fa-vial-circle-check"></i><h3>Validate</h3><p>Run tests, review changes and check the application behaviour before considering a change ready.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-padding" id="projects">
+<section class="section section-padding" id="projects">
       <div class="container">
         <div class="section-heading reveal"><p class="section-label">SELECTED WORK</p><h2>Projects I've <span>worked on.</span></h2><p class="section-description">A closer look at the problems, implementation and technologies behind selected projects.</p></div>
         <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
@@ -353,7 +279,91 @@
       </div>
     </section>
 
-    <section class="section section-padding github-section" id="github">
+<section class="section section-padding" id="about">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">ABOUT ME</p><h2>Building software with <span>purpose.</span></h2></div>
+        <div class="about-layout">
+          <div class="about-main glass-panel reveal">
+            <p class="about-lead">I'm a Computer Science diploma graduate from Zetech University with practical experience in backend software development.</p>
+            <p>My development journey has given me hands-on experience with Java, Spring Boot, REST API development, relational databases and software testing. After completing my industrial attachment at Data Integrated Limited, I continued with the company as a Developer Intern, contributing to backend application work and collaborating with a software development team.</p>
+            <p>I enjoy understanding how systems work behind the scenes, designing maintainable services and improving the reliability of applications through testing, clear architecture and continuous learning.</p>
+          </div>
+          <div class="about-details">
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><strong>Diploma in Computer Science</strong><span>Zetech University · 2024–2026</span></div></div>
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-laptop-code"></i></span><div><small>PRIMARY FOCUS</small><strong>Backend Development</strong><span>Java &amp; Spring Boot</span></div></div>
+            <div class="detail-item glass-panel reveal"><span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>LOCATION</small><strong>Nairobi, Kenya</strong><span>Open to professional opportunities</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-padding skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">TECHNICAL EXPERTISE</p><h2>Tools I work <span>with.</span></h2><p class="section-description">Technologies and tools I use to build, test and maintain software.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-code"></i><span>01</span></div><h3>Programming</h3><p>Languages I use to develop applications and implement software logic.</p><div class="skill-tags"><span>Java</span><span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-server"></i><span>02</span></div><h3>Backend Development</h3><p>Building application logic, backend services and API integrations.</p><div class="skill-tags"><span>Spring Boot</span><span>REST APIs</span><span>Spring Data JPA</span><span>Spring Security</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-database"></i><span>03</span></div><h3>Databases</h3><p>Working with relational databases and application data persistence.</p><div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span></div></article>
+          <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-screwdriver-wrench"></i><span>04</span></div><h3>Development Tools</h3><p>Tools that support testing, builds, collaboration and development workflows.</p><div class="skill-tags"><span>Git</span><span>Maven</span><span>Docker</span><span>Postman</span><span>JUnit</span></div></article>
+        </div>
+
+        <div class="learning-strip glass-panel reveal">
+          <span class="learning-label"><span class="status-dot"></span> CURRENTLY LEARNING</span>
+          <div class="learning-items">
+            <span class="learning-chip"><i class="fa-brands fa-react"></i> React</span>
+            <span class="learning-chip"><i class="fa-solid fa-database"></i> Database Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-padding experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-label">EXPERIENCE</p><h2>My professional <span>journey.</span></h2></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">AUGUST 2026 – PRESENT</span><span class="timeline-status">CURRENT ROLE</span></div><h3>Developer Intern</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>After completing my industrial attachment in August 2026, I continued with Data Integrated Limited as a Developer Intern. I remain involved in the software development team, working with backend technologies and contributing to application development.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>PostgreSQL</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">MAY 2026 – AUGUST 2026</span><span class="timeline-status completed">COMPLETED</span></div><h3>Industrial Attachment</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Gained practical experience in backend development, developing CRM REST endpoints, working with Spring Data JPA and PostgreSQL, writing JUnit tests and testing APIs with Postman.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>JUnit</span><span>Maven</span><span>Git</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-padding process-section" id="process">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">HOW I APPROACH A BUILD</p>
+          <h2>A practical path from idea to <span>implementation.</span></h2>
+          <p class="section-description">A clear engineering workflow keeps the problem, implementation and quality checks connected.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step reveal"><span>01</span><i class="fa-regular fa-compass"></i><h3>Understand</h3><p>Clarify the user need, constraints, requirements and expected outcome before choosing an implementation.</p></article>
+          <article class="process-step reveal"><span>02</span><i class="fa-solid fa-diagram-project"></i><h3>Design</h3><p>Shape the application structure, data model, API boundaries and security responsibilities.</p></article>
+          <article class="process-step reveal"><span>03</span><i class="fa-solid fa-code"></i><h3>Build</h3><p>Implement focused features with readable code, version control and documented decisions.</p></article>
+          <article class="process-step reveal"><span>04</span><i class="fa-solid fa-vial-circle-check"></i><h3>Validate</h3><p>Run tests, review changes and check the application behaviour before considering a change ready.</p></article>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-padding code-section" id="code">
+      <div class="container code-layout">
+        <div class="section-heading reveal">
+          <p class="section-label">DEVELOPER TOOLKIT</p>
+          <h2>A little look at how I <span>build.</span></h2>
+          <p class="section-description">A small Spring Boot example, typed out to reflect the backend work I enjoy.</p>
+          <div class="code-caption"><span class="status-dot"></span> Java · Spring Boot · REST API</div>
+        </div>
+        <div class="editor glass-panel reveal">
+          <div class="editor-top">
+            <div class="editor-dots"><i></i><i></i><i></i></div>
+            <span>GreetingController.java</span>
+            <button id="replayCode" type="button" aria-label="Replay code animation"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <pre class="code-window"><code id="codeTyping" aria-label="Animated Java code"></code><span class="typing-cursor"></span></pre>
+          <div class="editor-footer"><span><i class="fa-solid fa-circle-check"></i> Example REST controller</span><span>Java 21</span></div>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-padding github-section" id="github">
       <div class="container">
         <div class="section-heading reveal"><p class="section-label">OPEN SOURCE &amp; ACTIVITY</p><h2>My work on <span>GitHub.</span></h2><p class="section-description">A live look at public repositories and contribution activity.</p></div>
         <div class="github-panel glass-panel reveal">
@@ -377,17 +387,7 @@
       </div>
     </section>
 
-    <section class="section section-padding experience-section" id="experience">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-label">EXPERIENCE</p><h2>My professional <span>journey.</span></h2></div>
-        <div class="timeline">
-          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">AUGUST 2026 – PRESENT</span><span class="timeline-status">CURRENT ROLE</span></div><h3>Developer Intern</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>After completing my industrial attachment in August 2026, I continued with Data Integrated Limited as a Developer Intern. I remain involved in the software development team, working with backend technologies and contributing to application development.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>PostgreSQL</span></div></div></article>
-          <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-content glass-panel"><div class="timeline-meta"><span class="timeline-date">MAY 2026 – AUGUST 2026</span><span class="timeline-status completed">COMPLETED</span></div><h3>Industrial Attachment</h3><h4>Data Integrated Limited · Nairobi, Kenya</h4><p>Gained practical experience in backend development, developing CRM REST endpoints, working with Spring Data JPA and PostgreSQL, writing JUnit tests and testing APIs with Postman.</p><div class="project-tags"><span>Java</span><span>Spring Boot</span><span>JUnit</span><span>Maven</span><span>Git</span></div></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-padding certifications-section" id="certifications">
+<section class="section section-padding certifications-section" id="certifications">
       <div class="container">
         <div class="section-heading reveal"><p class="section-label">CERTIFICATIONS</p><h2>Credentials I've <span>earned.</span></h2><p class="section-description">Industry certifications that support my technical foundation.</p></div>
         <div class="cert-grid">
@@ -416,7 +416,7 @@
       </div>
     </section>
 
-    <section class="section section-padding terminal-section" id="terminal">
+<section class="section section-padding terminal-section" id="terminal">
       <div class="container terminal-layout">
         <div class="section-heading reveal">
           <p class="section-label">EXPLORE INTERACTIVELY</p>
@@ -442,7 +442,7 @@
       </div>
     </section>
 
-    <section class="section section-padding hire-section" id="hire">
+<section class="section section-padding hire-section" id="hire">
       <div class="container">
         <div class="hire-panel glass-panel reveal">
           <div class="hire-copy">
@@ -466,7 +466,7 @@
       </div>
     </section>
 
-    <section class="section section-padding contact-section" id="contact">
+<section class="section section-padding contact-section" id="contact">
       <div class="container">
         <div class="contact-layout">
           <div class="contact-copy reveal">
