@@ -59,6 +59,18 @@ if (!html.includes('aria-controls="navLinks"')) errors.push('Mobile navigation t
 if (!html.includes('aria-expanded="false"')) errors.push('Mobile navigation toggle must expose its collapsed state.');
 if (!clientScript.includes("event.key !== 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
 if (!clientScript.includes("menuToggle?.focus()")) errors.push('Escape-key dismissal must return focus to the navigation toggle.');
+if (!clientScript.includes("window.matchMedia('(prefers-reduced-motion: reduce)')")) {
+  errors.push('JavaScript interactions must detect the reduced-motion preference.');
+}
+if (!clientScript.includes("if (motionPreference.matches) {") || !clientScript.includes("codeTarget.textContent = code;")) {
+  errors.push('The animated code example must render immediately when reduced motion is enabled.');
+}
+if (!clientScript.includes('completeCodeForReducedMotion')) {
+  errors.push('The code animation must stop if reduced motion is enabled while the page is open.');
+}
+if (!clientScript.includes("if (!motionPreference.matches) window.setTimeout(hideLoader, 1800);")) {
+  errors.push('The loading-screen delay must be skipped when reduced motion is enabled.');
+}
 if (!html.includes('aria-label="Filter projects by category"')) errors.push('Project filters need an accessible group label.');
 if (filterButtons.length !== 4 || !filterButtons.includes('all')) {
   errors.push('Expected four project filter buttons, including the all-projects filter.');
