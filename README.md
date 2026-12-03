@@ -12,6 +12,7 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 - Animated Java / Spring Boot code example with a replay control. The code panel is illustrative and does not execute Java.
 - GitHub profile statistics and recent public repositories loaded from the GitHub public API.
 - Terminal-style interactive section.
+- Dedicated project case studies with architecture summaries, implementation decisions, development status and source repository links.
 - Direct contact and opportunity links; add a current CV PDF under `assets/` before restoring a CV download link.
 - Web3Forms contact form interface (submission credentials and delivery should be verified on the deployed domain).
 - SEO metadata, Open Graph and Twitter card metadata, and Person structured data.
@@ -70,6 +71,8 @@ robin_portfolio/
 ├── index.html       # Portfolio sections and SEO/social metadata
 ├── style.css        # Responsive styling, themes and animations
 ├── script.js        # Navigation, interactions, GitHub data and UI behaviour
+├── project-case-study.css # Responsive styling for project detail pages
+├── projects/        # Dedicated project case-study pages
 ├── 404.html         # Custom not-found page (if present)
 ├── assets/          # CV and other static assets (if present)
 ├── robots.txt       # Crawler instructions (if present)
@@ -86,6 +89,14 @@ The profile image and favicon are stored at the repository root. A CV PDF is not
 - **Contact form:** Test the form on the deployed site and confirm its configured submission provider and destination before relying on it for messages.
 - **Java animation:** The code display is a frontend typing animation for demonstration; it is not a Java runtime or API connection.
 - **External assets:** Google Fonts and Font Awesome are loaded from external CDNs and therefore require an internet connection.
+
+## Project case studies
+
+Each featured project links to a dedicated case-study page. The pages distinguish implemented foundations from work still in progress and link directly to source repositories.
+
+- `projects/faceattend.html`
+- `projects/employee-management-system.html`
+- `projects/student-finance-manager.html`
 
 ## Featured project notes
 
