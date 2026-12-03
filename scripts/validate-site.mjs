@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 const root = process.cwd();
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+const clientScript = readFileSync(resolve(root, 'script.js'), 'utf8');
 const requiredIds = ['home', 'about', 'services', 'skills', 'projects', 'process', 'experience', 'contact'];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
@@ -41,6 +42,12 @@ for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Emplo
 
 
 const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((match) => match[1]);
+if (!clientScript.includes("const projectFilters = $('[data-project-filter]')")) {
+  errors.push('Project filters must use querySelectorAll through the $ helper.');
+}
+if (!clientScript.includes("const projectCards = $('[data-project-category]')")) {
+  errors.push('Project cards must use querySelectorAll through the $ helper.');
+}
 const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)].map((match) => match[1]);
 const allowedCategories = new Set(['platform', 'backend', 'web-app']);
 
