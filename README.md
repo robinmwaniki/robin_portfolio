@@ -2,7 +2,7 @@
 
 Personal portfolio showcasing my software development background, technical skills and selected projects, with a focus on Java, Spring Boot and backend application development.
 
-**Live portfolio:** [robin-portfolio.vercel.app](https://robin-portfolio.vercel.app/)  
+**Live portfolio:** [robin-portfolio.vercel.app](https://robin-portfolio-chi.vercel.app/)  
 **GitHub:** [robinmwaniki](https://github.com/robinmwaniki)  
 **LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
 
