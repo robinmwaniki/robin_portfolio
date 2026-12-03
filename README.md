@@ -27,6 +27,18 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 - GitHub REST API (public profile and repository data)
 - Vercel Web Analytics
 
+## Branching and delivery workflow
+
+The repository uses a development-first workflow so unfinished work does not reach the live portfolio.
+
+- **`develop`** is the integration branch. Portfolio changes are developed here and validated by GitHub Actions.
+- **Feature branches** should be created from `develop`, then submitted as pull requests targeting `develop`.
+- **`main`** is the intended production branch. Once the portfolio is complete, a promotion pull request will be opened from `develop` to `main`.
+- The production promotion must be reviewed and approved before it is merged. Vercel should deploy production from `main`; preview deployments can be used to review development work.
+- Do not push unfinished changes directly to the production branch.
+
+**Repository configuration check:** the GitHub branch listing available during this update showed `master` and the previous feature branch, but did not show `main`. Before the final production promotion, verify the actual default branch and Vercel Production Branch setting, then align the repository to the agreed `main` production-branch convention.
+
 ## Run Locally
 
 No Node.js installation or build command is required.
@@ -87,6 +99,7 @@ The profile image and favicon are stored at the repository root. A CV PDF is not
 3. Leave the Build Command empty.
 4. Set the Output Directory to `.`.
 5. Keep the Root Directory as `./` and deploy.
+6. Configure `main` as the Production Branch after confirming that the branch exists in GitHub. Use preview deployments for changes on `develop`.
 
 Because this is a static site, no server-side environment variables are required by the current frontend files.
 
