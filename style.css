@@ -2063,3 +2063,62 @@ main { display: flex; flex-direction: column; }
   .footer p { order: 3; width: 100%; margin: 0; }
   .footer-content .back-to-top { margin-left: auto; }
 }
+
+
+
+/* Project showcase refinements: consistent card rhythm and alignment. */
+.case-study-grid { align-items: stretch; }
+.case-study-grid > .project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.case-study-grid > .project-card .project-top {
+  min-height: 66px;
+  align-items: center;
+}
+.case-study-grid > .project-card .project-category {
+  min-height: 2.5em;
+  display: flex;
+  align-items: flex-end;
+}
+.case-study-grid > .project-card .project-description {
+  min-height: 5.2em;
+}
+.case-study-grid > .project-card .case-details {
+  flex: 0 0 auto;
+}
+.case-study-grid > .project-card .project-tags {
+  margin-top: auto;
+  padding-top: 22px;
+}
+.case-study-grid > .project-card .project-link {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 16px;
+}
+.case-study-grid > .project-card .project-repositories,
+.case-study-grid > .project-card .ci-row {
+  margin-top: 14px;
+}
+.project-filter-status {
+  color: var(--muted);
+  font-size: .78rem;
+  margin: 14px 0 18px;
+}
+.project-card .build-badge {
+  border: 1px solid var(--line);
+  background: var(--card-inner);
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: var(--muted);
+  font-size: .66rem;
+  font-weight: 700;
+}
+@media (max-width: 1050px) {
+  .case-study-grid > .project-card .project-description { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .case-study-grid > .project-card .project-category { min-height: 0; }
+  .case-study-grid > .project-card .project-tags { margin-top: 22px; }
+}
