@@ -3455,3 +3455,143 @@ body.site-reatech-layout::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .site-reatech-layout .process-step { transition: none; }
 }
+
+
+/* GitHub activity: present live profile data as a structured editorial panel. */
+.site-reatech-layout .github-panel {
+  padding: clamp(22px, 3.2vw, 38px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 12px 34px rgba(15, 35, 65, .055);
+}
+.site-reatech-layout .github-panel-head {
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+}
+.site-reatech-layout .github-kicker {
+  color: var(--blue);
+  font: 700 .64rem 'JetBrains Mono', monospace;
+  letter-spacing: .1em;
+}
+.site-reatech-layout .github-panel-head h3 {
+  margin-top: 10px;
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  letter-spacing: -.04em;
+}
+.site-reatech-layout .github-panel-head p {
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.site-reatech-layout .github-panel-head .text-link {
+  flex: 0 0 auto;
+  margin-top: 5px;
+}
+.site-reatech-layout .github-stats {
+  gap: 14px;
+  margin: 24px 0 30px;
+}
+.site-reatech-layout .github-stats .stat {
+  min-height: 104px;
+  padding: 19px 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--section-alt);
+}
+.site-reatech-layout .github-stats .stat strong {
+  color: var(--ink);
+  font: 700 clamp(1.35rem, 2.5vw, 1.8rem) 'Space Grotesk', sans-serif;
+}
+.site-reatech-layout .github-stats .stat span {
+  color: var(--muted);
+  font-size: .72rem;
+}
+.site-reatech-layout .contribution-wrap {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.site-reatech-layout .contribution-heading {
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.site-reatech-layout .contribution-heading strong {
+  color: var(--ink);
+  font-size: .9rem;
+}
+.site-reatech-layout .contribution-heading span {
+  color: var(--muted);
+  font-size: .7rem;
+}
+.site-reatech-layout .contribution-chart {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.site-reatech-layout .github-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .68rem;
+  line-height: 1.6;
+}
+.site-reatech-layout .repo-heading {
+  align-items: baseline;
+  gap: 14px;
+  margin: 30px 0 15px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.site-reatech-layout .repo-heading h4 {
+  font-size: .96rem;
+}
+.site-reatech-layout .repo-heading > span {
+  color: var(--muted);
+  font-size: .7rem;
+}
+.site-reatech-layout .repo-grid { gap: 13px; }
+.site-reatech-layout .repo-card {
+  min-width: 0;
+  padding: 19px;
+  border-radius: 9px;
+  background: var(--bg);
+  box-shadow: none;
+  transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+}
+.site-reatech-layout .repo-card:hover {
+  border-color: var(--blue-border);
+  background: var(--section-alt);
+  transform: translateY(-2px);
+}
+.site-reatech-layout .repo-card a {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 650;
+}
+.site-reatech-layout .repo-card p {
+  line-height: 1.65;
+}
+@media (max-width: 620px) {
+  .site-reatech-layout .github-stats { grid-template-columns: 1fr; }
+  .site-reatech-layout .github-stats .stat {
+    min-height: 0;
+    align-items: center;
+    gap: 16px;
+  }
+  .site-reatech-layout .contribution-wrap { padding: 15px; }
+  .site-reatech-layout .contribution-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-reatech-layout .repo-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-reatech-layout .repo-card { transition: none; }
+}
