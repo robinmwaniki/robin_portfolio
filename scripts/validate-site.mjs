@@ -16,9 +16,9 @@ for (const id of requiredIds) {
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 for (const id of new Set(duplicates)) errors.push('Duplicate HTML id: ' + id);
 
-const imageTags = [...html.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+const imageTags = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
 for (const image of imageTags) {
-  if (!/\\balt=[\"'][^\"']*[\"']/i.test(image)) errors.push('Every content image must have an alt attribute.');
+  if (!/\balt=[\"'][^\"']*[\"']/i.test(image)) errors.push('Every content image must have an alt attribute.');
 }
 const profileImage = imageTags.find((image) => image.includes('class="profile-image"'));
 if (!profileImage || !profileImage.includes('fetchpriority="high"') || !profileImage.includes('decoding="async"')) {
