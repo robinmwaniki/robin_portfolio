@@ -4,12 +4,15 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+  // Respect reduced-motion preferences in JavaScript as well as CSS.
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   // Loading screen.
   const loader = $('#pageLoader');
   const hideLoader = () => loader?.classList.add('loaded');
-  if (document.readyState === 'complete') hideLoader();
+  if (motionPreference.matches || document.readyState === 'complete') hideLoader();
   else window.addEventListener('load', hideLoader, { once: true });
-  window.setTimeout(hideLoader, 1800);
+  if (!motionPreference.matches) window.setTimeout(hideLoader, 1800);
 
   // Light / dark theme.
   const root = document.documentElement;
@@ -28,6 +31,9 @@
   };
 
   const getTheme = () => {
+    const saved = readSavedTheme();
+    if (saved) return saved;
+
     const attribute = root.getAttribute('data-theme');
     if (attribute === 'light' || attribute === 'dark') return attribute;
     return systemQuery.matches ? 'dark' : 'light';
@@ -84,21 +90,50 @@
   // Mobile navigation.
   const menuToggle = $('#menuToggle');
   const navLinks = $('#navLinks');
+  function closeNavigation({ returnFocus = false } = {}) {
+    if (!navLinks?.classList.contains('open')) return;
+    navLinks.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Open navigation');
+    if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    if (returnFocus) menuToggle?.focus();
+  }
+
   menuToggle?.addEventListener('click', () => {
     if (!navLinks) return;
-    const open = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.innerHTML = open
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
+    const open = !navLinks.classList.contains('open');
+    if (open) {
+      navLinks.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close navigation');
+      menuToggle.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      navLinks.querySelector('a')?.focus();
+    } else {
+      closeNavigation({ returnFocus: true });
+    }
   });
-  $$('.nav-links a').forEach(link =>
-    link.addEventListener('click', () => {
-      navLinks?.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      if (menuToggle) menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    })
+
+  $('.nav-links a').forEach(link =>
+    link.addEventListener('click', () => closeNavigation())
   );
+
+  // Dismiss the mobile menu when focus or pointer interaction moves outside it.
+  document.addEventListener('pointerdown', event => {
+    if (!navLinks?.classList.contains('open')) return;
+    if (navLinks.contains(event.target) || menuToggle?.contains(event.target)) return;
+    closeNavigation();
+  });
+
+  document.addEventListener('focusin', event => {
+    if (!navLinks?.classList.contains('open')) return;
+    if (navLinks.contains(event.target) || menuToggle?.contains(event.target)) return;
+    closeNavigation();
+  });
+
+  // Escape closes the menu and returns keyboard focus to its toggle.
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeNavigation({ returnFocus: true });
+  });
 
   // Reveal sections when they enter the viewport.
   const revealItems = $$('.reveal');
@@ -127,6 +162,12 @@
   function typeCode() {
     if (!codeTarget) return;
     window.clearInterval(codeTimer);
+
+    if (motionPreference.matches) {
+      codeTarget.textContent = code;
+      return;
+    }
+
     codeTarget.textContent = '';
     let index = 0;
     codeTimer = window.setInterval(() => {
@@ -134,8 +175,53 @@
       if (index > code.length) window.clearInterval(codeTimer);
     }, 22);
   }
+
+  const completeCodeForReducedMotion = event => {
+    if (!event.matches || !codeTarget) return;
+    window.clearInterval(codeTimer);
+    codeTarget.textContent = code;
+  };
+  if (typeof motionPreference.addEventListener === 'function') {
+    motionPreference.addEventListener('change', completeCodeForReducedMotion);
+  } else if (typeof motionPreference.addListener === 'function') {
+    motionPreference.addListener(completeCodeForReducedMotion);
+  }
+
   typeCode();
   $('#replayCode')?.addEventListener('click', typeCode);
+
+  // Filter featured projects without removing them from the document.
+  const projectFilters = $$('[data-project-filter]');
+  const projectCards = $$('[data-project-category]');
+  const projectFilterStatus = $('#projectFilterStatus');
+
+  function applyProjectFilter(category) {
+    let visibleCount = 0;
+
+    projectFilters.forEach(button => {
+      const active = button.dataset.projectFilter === category;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    projectCards.forEach(card => {
+      const visible = category === 'all' || card.dataset.projectCategory === category;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (projectFilterStatus) {
+      projectFilterStatus.textContent = category === 'all'
+        ? `Showing all ${visibleCount} projects`
+        : `Showing ${visibleCount} ${category.replace('-', ' ')} project${visibleCount === 1 ? '' : 's'}`;
+    }
+  }
+
+  projectFilters.forEach(button => {
+    button.addEventListener('click', () => {
+      applyProjectFilter(button.dataset.projectFilter || 'all');
+    });
+  });
 
   // GitHub public profile and repository data.
   const username = 'robinmwaniki';
@@ -230,7 +316,7 @@
     about: 'I am Robin Mwaniki, a Computer Science diploma graduate and software developer based in Nairobi, Kenya. I focus on Java, Spring Boot and backend application development.',
     skills: 'Java · Spring Boot · REST APIs · Spring Data JPA · PostgreSQL · MySQL · PHP · HTML · CSS · Git · Maven · Docker · Postman · JUnit.',
     experience: 'Continuing as a Developer Intern at Data Integrated Limited from August 2026 after completing my industrial attachment there (May–August 2026). My experience includes backend development, CRM REST endpoints, Spring Data JPA, PostgreSQL, JUnit and Postman.',
-    projects: 'Featured projects: Employee Management System, Smart Attachment & Internship Management Platform, and Student Finance Management System. Scroll to the Projects section or type github to browse source repositories.',
+    projects: 'Featured projects: FaceAttend (attendance platform foundation), Employee Management System (Spring Boot backend), and Student Finance Manager (Laravel/PostgreSQL modernisation). Scroll to the Projects section or type github to browse source repositories.',
     contact: 'Email: robinmwaniki3@gmail.com | WhatsApp: +254 110 628 542. Use the contact form near the bottom of this page.',
     github: 'Opening github.com/robinmwaniki in a new tab.'
   };
@@ -281,9 +367,11 @@
     if (!contactForm.reportValidity()) return;
 
     const originalButtonHtml = submitButton?.innerHTML;
+    contactForm.setAttribute('aria-busy', 'true');
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin"></i>';
+      submitButton.setAttribute('aria-disabled', 'true');
+      submitButton.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
     }
     if (formNote) {
       formNote.classList.remove('success', 'error');
@@ -296,10 +384,17 @@
         body: new FormData(contactForm),
         headers: { Accept: 'application/json' }
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result = {};
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch (parseError) {
+        /* A non-JSON response should produce the same safe fallback as any API error. */
+      }
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'The message could not be sent. Please try again.');
+      if (!response.ok || result.success !== true) {
+        const apiMessage = typeof result.message === 'string' ? result.message : '';
+        throw new Error(apiMessage || 'The message could not be sent. Please try again or email me directly.');
       }
 
       contactForm.reset();
@@ -314,8 +409,10 @@
           error.message || 'Something went wrong. Please try again or email me directly.';
       }
     } finally {
+      contactForm.removeAttribute('aria-busy');
       if (submitButton) {
         submitButton.disabled = false;
+        submitButton.removeAttribute('aria-disabled');
         submitButton.innerHTML =
           originalButtonHtml || 'Send message <i class="fa-solid fa-paper-plane"></i>';
       }

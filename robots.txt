@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /assets/
-Sitemap: https://robin-portfolio.vercel.app/sitemap.xml
