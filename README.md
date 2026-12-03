@@ -4,15 +4,15 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 
 ## Features
 
-- Responsive portfolio layout with About, Skills, Projects, Experience, GitHub and Contact sections.
+- Responsive portfolio layout with About, Capabilities, Skills, Projects, Engineering Process, Experience, GitHub and Contact sections.
 - Light and dark themes, including saved theme preference and system-theme support.
 - Mobile navigation and scroll-progress indicator.
 - Scroll-triggered reveal animations and page-loading transition.
 - Animated Java / Spring Boot code example with a replay control. The code panel is illustrative and does not execute Java.
 - GitHub profile statistics and recent public repositories loaded from the GitHub public API.
 - Terminal-style interactive section.
-- Downloadable CV link.
-- Contact form interface.
+- Direct contact and opportunity links; add a current CV PDF under `assets/` before restoring a CV download link.
+- Web3Forms contact form interface (submission credentials and delivery should be verified on the deployed domain).
 - SEO metadata, Open Graph and Twitter card metadata, and Person structured data.
 - Custom not-found page and crawler files where included in the repository.
 - Vercel Web Analytics integration.
@@ -64,7 +64,7 @@ robin_portfolio/
 └── README.md
 ```
 
-Some optional assets are referenced by the page, including the profile image, favicon and downloadable CV. Ensure those files exist at the referenced paths before deploying; otherwise the corresponding image, icon or download may not work.
+The profile image and favicon are stored at the repository root. A CV PDF is not currently included, so the page uses contact links instead of a broken download link.
 
 ## Configuration Notes
 
@@ -73,6 +73,12 @@ Some optional assets are referenced by the page, including the profile image, fa
 - **Contact form:** Test the form on the deployed site and confirm its configured submission provider and destination before relying on it for messages.
 - **Java animation:** The code display is a frontend typing animation for demonstration; it is not a Java runtime or API connection.
 - **External assets:** Google Fonts and Font Awesome are loaded from external CDNs and therefore require an internet connection.
+
+## Featured project notes
+
+- FaceAttend is shown as an in-development platform foundation. Its repositories currently document the backend, kiosk UI and recognition-service boundaries; camera capture, biometric matching and attendance submission are not presented as complete features.
+- Employee Management System highlights the Spring Boot backend and role-based access work.
+- Student Finance Manager is described as an evolving application, including its Laravel/PostgreSQL migration direction.
 
 ## Deploy on Vercel
 
