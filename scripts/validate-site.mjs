@@ -55,6 +55,12 @@ const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)]
 const allowedCategories = new Set(['platform', 'backend', 'web-app']);
 
 if (!html.includes('id="projectFilterStatus"')) errors.push('Missing live project-filter status region.');
+if (!/id="senderName"[^>]*autocomplete="name"/.test(html)) {
+  errors.push('Contact name field must support browser name autofill.');
+}
+if (!/id="senderEmail"[^>]*autocomplete="email"/.test(html)) {
+  errors.push('Contact email field must support browser email autofill.');
+}
 if (!html.includes('aria-controls="navLinks"')) errors.push('Mobile navigation toggle must identify its controlled navigation element.');
 if (!html.includes('aria-expanded="false"')) errors.push('Mobile navigation toggle must expose its collapsed state.');
 if (!clientScript.includes("event.key !== 'Escape'")) errors.push('Mobile navigation must support Escape-key dismissal.');
