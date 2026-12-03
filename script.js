@@ -4,12 +4,15 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+  // Respect reduced-motion preferences in JavaScript as well as CSS.
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   // Loading screen.
   const loader = $('#pageLoader');
   const hideLoader = () => loader?.classList.add('loaded');
-  if (document.readyState === 'complete') hideLoader();
+  if (motionPreference.matches || document.readyState === 'complete') hideLoader();
   else window.addEventListener('load', hideLoader, { once: true });
-  window.setTimeout(hideLoader, 1800);
+  if (!motionPreference.matches) window.setTimeout(hideLoader, 1800);
 
   // Light / dark theme.
   const root = document.documentElement;
@@ -142,6 +145,12 @@
   function typeCode() {
     if (!codeTarget) return;
     window.clearInterval(codeTimer);
+
+    if (motionPreference.matches) {
+      codeTarget.textContent = code;
+      return;
+    }
+
     codeTarget.textContent = '';
     let index = 0;
     codeTimer = window.setInterval(() => {
@@ -149,6 +158,18 @@
       if (index > code.length) window.clearInterval(codeTimer);
     }, 22);
   }
+
+  const completeCodeForReducedMotion = event => {
+    if (!event.matches || !codeTarget) return;
+    window.clearInterval(codeTimer);
+    codeTarget.textContent = code;
+  };
+  if (typeof motionPreference.addEventListener === 'function') {
+    motionPreference.addEventListener('change', completeCodeForReducedMotion);
+  } else if (typeof motionPreference.addListener === 'function') {
+    motionPreference.addListener(completeCodeForReducedMotion);
+  }
+
   typeCode();
   $('#replayCode')?.addEventListener('click', typeCode);
 
