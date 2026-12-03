@@ -113,7 +113,7 @@
     }
   });
 
-  $('.nav-links a').forEach(link =>
+  $$('.nav-links a').forEach(link =>
     link.addEventListener('click', () => closeNavigation())
   );
 
