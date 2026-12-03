@@ -61,8 +61,8 @@
       <a href="#home" class="logo">robin<span>.</span></a>
       <div class="nav-right">
         <div class="nav-links" id="navLinks">
-          <a href="#services">What I build</a>
           <a href="#projects">Projects</a>
+          <a href="#services">What I build</a>
           <a href="#about">About</a>
           <a href="#skills">Expertise</a>
           <a href="#experience">Experience</a>
@@ -76,6 +76,8 @@
 
   <main id="main-content">
     
+
+
 
 <section class="hero section-padding" id="home">
       <div class="container hero-layout">
@@ -107,52 +109,12 @@
           <div class="visual-decoration decoration-two"></div>
         </div>
       </div>
-      <div class="hero-bottom container"><span>BASED IN KENYA</span><span class="hero-line"></span><span>BUILDING WITH PURPOSE</span></div>
-    </section>
-
-<section class="section section-padding services-section" id="services">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-label">WHAT I BUILD</p>
-          <h2>Turning requirements into <span>working software.</span></h2>
-          <p class="section-description">The areas I focus on when designing and developing practical software solutions.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card glass-panel reveal">
-            <span class="service-number">01</span>
-            <div class="service-icon"><i class="fa-solid fa-server"></i></div>
-            <h3>Backend applications</h3>
-            <p>Structured server-side applications with clear business logic, validation, security boundaries and maintainable service layers.</p>
-            <div class="service-tags"><span>Java</span><span>Spring Boot</span><span>Laravel</span></div>
-          </article>
-          <article class="service-card glass-panel reveal">
-            <span class="service-number">02</span>
-            <div class="service-icon"><i class="fa-solid fa-plug"></i></div>
-            <h3>REST APIs &amp; integrations</h3>
-            <p>API design and integration work that helps frontend applications and external services communicate reliably.</p>
-            <div class="service-tags"><span>REST</span><span>JWT</span><span>HTTP</span></div>
-          </article>
-          <article class="service-card glass-panel reveal">
-            <span class="service-number">03</span>
-            <div class="service-icon"><i class="fa-solid fa-database"></i></div>
-            <h3>Data &amp; persistence</h3>
-            <p>Relational data modelling, database-backed features and versioned schema changes for evolving applications.</p>
-            <div class="service-tags"><span>PostgreSQL</span><span>MySQL</span><span>Liquibase</span></div>
-          </article>
-          <article class="service-card glass-panel reveal">
-            <span class="service-number">04</span>
-            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h3>Application foundations</h3>
-            <p>Authentication, role-based access, automated checks and deployment-aware foundations for maintainable systems.</p>
-            <div class="service-tags"><span>Spring Security</span><span>JUnit</span><span>CI/CD</span></div>
-          </article>
-        </div>
-      </div>
+      <div class="hero-bottom container" aria-label="Development focus"><span>JAVA &amp; SPRING BOOT</span><span class="hero-line"></span><span>REST APIs · DATABASE DESIGN</span></div>
     </section>
 
 <section class="section section-padding" id="projects">
       <div class="container">
-        <div class="section-heading reveal"><p class="section-label">SELECTED WORK</p><h2>Projects I've <span>worked on.</span></h2><p class="section-description">A closer look at the problems, implementation and technologies behind selected projects.</p></div>
+        <div class="section-heading reveal"><p class="section-label">SELECTED WORK</p><h2>Selected projects, built around <span>real problems.</span></h2><p class="section-description">Explore the systems I’m building, the engineering decisions behind them and the technologies bringing each idea together.</p></div>
         <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
           <button class="project-filter is-active" type="button" data-project-filter="all" aria-pressed="true">All projects <span>3</span></button>
           <button class="project-filter" type="button" data-project-filter="backend" aria-pressed="false">Backend <span>1</span></button>
@@ -170,6 +132,13 @@
                 <a href="https://github.com/robinmwaniki/faceattend-backend" target="_blank" rel="noopener noreferrer" aria-label="View FaceAttend backend"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
+            <div class="project-preview project-preview-faceattend" aria-hidden="true">
+  <div class="preview-window">
+    <div class="preview-window-bar"><span class="preview-dots"><i></i><i></i><i></i></span><strong>FACEATTEND / SERVICE MAP</strong><span class="preview-live">FOUNDATION</span></div>
+    <div class="preview-flow"><span><i class="fa-solid fa-tablet-screen-button"></i> React kiosk</span><b>→</b><span><i class="fa-solid fa-server"></i> Spring API</span><b>→</b><span><i class="fa-solid fa-database"></i> PostgreSQL</span></div>
+    <div class="preview-foot"><span>Python recognition service</span><span>Independent service boundary</span></div>
+  </div>
+</div>
             <p class="project-category">MULTI-REPOSITORY PLATFORM · IN DEVELOPMENT</p>
             <h3>FaceAttend — Employee Attendance Platform</h3>
             <p class="project-description">A kiosk-based attendance platform being developed as three coordinated services: a Java backend, a React kiosk interface and a Python recognition-service foundation.</p>
@@ -200,6 +169,16 @@
                 <a href="https://github.com/robinmwaniki/employment-management-system" target="_blank" rel="noopener noreferrer" aria-label="View Employee Management System"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
+            <div class="project-preview project-preview-ems" aria-hidden="true">
+  <div class="preview-window">
+    <div class="preview-window-bar"><span class="preview-dots"><i></i><i></i><i></i></span><strong>EMPLOYEE MANAGEMENT</strong><span class="preview-live">API PLATFORM</span></div>
+    <div class="preview-dashboard">
+      <div class="preview-sidebar"><i></i><i></i><i></i><i></i></div>
+      <div class="preview-dashboard-main"><div class="preview-stat-row"><span></span><span></span><span></span></div><div class="preview-table"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="preview-foot"><span>JWT authentication</span><span>Role-based access</span></div>
+  </div>
+</div>
             <p class="project-category">BACKEND APPLICATION · IN DEVELOPMENT</p>
             <h3>Employee Management System</h3>
             <p class="project-description">An employee management application featuring authentication, role-based access and employee administration functionality.</p>
@@ -254,6 +233,13 @@
                 <a href="https://github.com/robinmwaniki/Student-finance-manager" target="_blank" rel="noopener noreferrer" aria-label="Find Student Finance Management System on GitHub"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
+            <div class="project-preview project-preview-finance" aria-hidden="true">
+  <div class="preview-window">
+    <div class="preview-window-bar"><span class="preview-dots"><i></i><i></i><i></i></span><strong>STUDENT FINANCE / OVERVIEW</strong><span class="preview-live">KES</span></div>
+    <div class="preview-finance-row"><div class="preview-balance"><small>MONTHLY SUMMARY</small><strong>Income · Expenses · Savings</strong><span>Personal finance tracking</span></div><div class="preview-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="preview-foot"><span>Budgets and transactions</span><span>Financial insights</span></div>
+  </div>
+</div>
             <p class="project-category">WEB APPLICATION · MODERNISATION IN PROGRESS</p>
             <h3>Student Finance Management System</h3>
             <p class="project-description">A student-focused personal finance application for tracking income, expenses, budgets and savings, with financial summaries presented in Kenyan shillings.</p>
@@ -276,6 +262,46 @@
 
         </div>
         <div class="all-projects reveal"><a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Explore all repositories <i class="fa-brands fa-github"></i></a></div>
+      </div>
+    </section>
+
+<section class="section section-padding services-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">WHAT I BUILD</p>
+          <h2>Turning requirements into <span>working software.</span></h2>
+          <p class="section-description">The areas I focus on when designing and developing practical software solutions.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card glass-panel reveal">
+            <span class="service-number">01</span>
+            <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>Backend applications</h3>
+            <p>Structured server-side applications with clear business logic, validation, security boundaries and maintainable service layers.</p>
+            <div class="service-tags"><span>Java</span><span>Spring Boot</span><span>Laravel</span></div>
+          </article>
+          <article class="service-card glass-panel reveal">
+            <span class="service-number">02</span>
+            <div class="service-icon"><i class="fa-solid fa-plug"></i></div>
+            <h3>REST APIs &amp; integrations</h3>
+            <p>API design and integration work that helps frontend applications and external services communicate reliably.</p>
+            <div class="service-tags"><span>REST</span><span>JWT</span><span>HTTP</span></div>
+          </article>
+          <article class="service-card glass-panel reveal">
+            <span class="service-number">03</span>
+            <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Data &amp; persistence</h3>
+            <p>Relational data modelling, database-backed features and versioned schema changes for evolving applications.</p>
+            <div class="service-tags"><span>PostgreSQL</span><span>MySQL</span><span>Liquibase</span></div>
+          </article>
+          <article class="service-card glass-panel reveal">
+            <span class="service-number">04</span>
+            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Application foundations</h3>
+            <p>Authentication, role-based access, automated checks and deployment-aware foundations for maintainable systems.</p>
+            <div class="service-tags"><span>Spring Security</span><span>JUnit</span><span>CI/CD</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -305,6 +331,13 @@
           <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-server"></i><span>02</span></div><h3>Backend Development</h3><p>Building application logic, backend services and API integrations.</p><div class="skill-tags"><span>Spring Boot</span><span>REST APIs</span><span>Spring Data JPA</span><span>Spring Security</span></div></article>
           <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-database"></i><span>03</span></div><h3>Databases</h3><p>Working with relational databases and application data persistence.</p><div class="skill-tags"><span>PostgreSQL</span><span>MySQL</span></div></article>
           <article class="skill-card glass-panel reveal"><div class="skill-card-top"><i class="fa-solid fa-screwdriver-wrench"></i><span>04</span></div><h3>Development Tools</h3><p>Tools that support testing, builds, collaboration and development workflows.</p><div class="skill-tags"><span>Git</span><span>Maven</span><span>Docker</span><span>Postman</span><span>JUnit</span></div></article>
+        </div>
+
+        <div class="stack-overview reveal" aria-label="Core technology stack">
+          <span class="stack-overview-label">CORE TECHNOLOGIES</span>
+          <div class="stack-overview-items">
+            <span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>REST APIs</span><span>Docker</span><span>JUnit</span><span>Git</span>
+          </div>
         </div>
 
         <div class="learning-strip glass-panel reveal">
@@ -498,8 +531,31 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
-      <a href="#home" class="logo">robin<span>.</span></a>
+    <div class="container footer-main">
+      <div class="footer-intro">
+        <a href="#home" class="logo">robin<span>.</span></a>
+        <p>Building practical software with Java, Spring Boot and a focus on reliable backend foundations.</p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="https://github.com/robinmwaniki" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/robin-mwaniki-a55598339" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:robinmwaniki3@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-nav-group">
+        <h3>Explore</h3>
+        <a href="#projects">Selected projects</a>
+        <a href="#services">What I build</a>
+        <a href="#about">About me</a>
+        <a href="#experience">Experience</a>
+      </div>
+      <div class="footer-nav-group">
+        <h3>Get in touch</h3>
+        <a href="mailto:robinmwaniki3@gmail.com">robinmwaniki3@gmail.com</a>
+        <a href="https://wa.me/254110628542" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="#contact">Contact form</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
       <p>Designed &amp; built by Robin Mwaniki © <span id="year">2026</span></p>
       <a href="#home" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
     </div>

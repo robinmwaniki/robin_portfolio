@@ -2424,3 +2424,399 @@ body.site-reatech-layout::before { display: none; }
   .site-reatech-layout .skills-grid { grid-template-columns: 1fr; }
   .site-reatech-layout .project-card { padding: 22px; }
 }
+
+
+/* Featured work: editorial project cards with illustrative system previews.
+   Previews are visual summaries, not screenshots of shipped interfaces. */
+.site-reatech-layout .case-study-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+.site-reatech-layout .case-study-grid .project-card:nth-child(3) {
+  grid-column: 1 / -1;
+  width: min(100%, 760px);
+  justify-self: center;
+}
+.site-reatech-layout .project-card.case-study {
+  padding: 28px;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(15, 35, 65, .055);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.site-reatech-layout .project-card.case-study:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(15, 35, 65, .095);
+  border-color: var(--blue-border);
+}
+.site-reatech-layout .project-preview {
+  min-height: 188px;
+  margin: -28px -28px 24px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 10%, var(--blue-soft), transparent 42%),
+    var(--section-alt);
+}
+.site-reatech-layout .preview-window {
+  width: 100%;
+  max-width: 520px;
+  padding: 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(15, 35, 65, .08);
+}
+.site-reatech-layout .preview-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.site-reatech-layout .preview-window-bar strong {
+  color: var(--muted);
+  font: 700 .58rem 'JetBrains Mono', monospace;
+  letter-spacing: .65px;
+}
+.site-reatech-layout .preview-dots { display: inline-flex; gap: 4px; }
+.site-reatech-layout .preview-dots i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--line-strong, var(--line));
+}
+.site-reatech-layout .preview-live {
+  margin-left: auto;
+  color: var(--blue);
+  font: 700 .52rem 'JetBrains Mono', monospace;
+  letter-spacing: .5px;
+}
+.site-reatech-layout .preview-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 4px 17px;
+}
+.site-reatech-layout .preview-flow span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border: 1px solid var(--blue-border);
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: .65rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-reatech-layout .preview-flow span i { color: var(--blue); }
+.site-reatech-layout .preview-flow > b {
+  color: var(--subtle);
+  font-size: .85rem;
+}
+.site-reatech-layout .preview-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .6rem;
+}
+.site-reatech-layout .preview-dashboard {
+  display: flex;
+  gap: 12px;
+  min-height: 85px;
+  padding: 13px 4px;
+}
+.site-reatech-layout .preview-sidebar {
+  width: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px;
+  border-radius: 5px;
+  background: var(--section-alt);
+}
+.site-reatech-layout .preview-sidebar i {
+  width: 13px; height: 5px; border-radius: 3px; background: var(--blue-border);
+}
+.site-reatech-layout .preview-dashboard-main { flex: 1; }
+.site-reatech-layout .preview-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.site-reatech-layout .preview-stat-row span {
+  height: 25px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue-soft) 58%, var(--surface) 58%);
+}
+.site-reatech-layout .preview-table { display: grid; gap: 5px; }
+.site-reatech-layout .preview-table i {
+  height: 4px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.site-reatech-layout .preview-table i:nth-child(2n) { width: 82%; }
+.site-reatech-layout .preview-finance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 5px 16px;
+}
+.site-reatech-layout .preview-balance small,
+.site-reatech-layout .preview-balance strong,
+.site-reatech-layout .preview-balance span { display: block; }
+.site-reatech-layout .preview-balance small {
+  margin-bottom: 6px;
+  color: var(--blue);
+  font: 700 .55rem 'JetBrains Mono', monospace;
+}
+.site-reatech-layout .preview-balance strong {
+  color: var(--ink);
+  font-size: .85rem;
+}
+.site-reatech-layout .preview-balance span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .65rem;
+}
+.site-reatech-layout .preview-bars {
+  height: 55px;
+  display: flex;
+  align-items: end;
+  gap: 5px;
+}
+.site-reatech-layout .preview-bars i {
+  width: 9px;
+  border-radius: 3px 3px 0 0;
+  background: var(--blue);
+  opacity: .75;
+}
+.site-reatech-layout .preview-bars i:nth-child(1) { height: 35%; }
+.site-reatech-layout .preview-bars i:nth-child(2) { height: 58%; }
+.site-reatech-layout .preview-bars i:nth-child(3) { height: 45%; }
+.site-reatech-layout .preview-bars i:nth-child(4) { height: 78%; }
+.site-reatech-layout .preview-bars i:nth-child(5) { height: 62%; }
+.site-reatech-layout .preview-bars i:nth-child(6) { height: 92%; }
+.site-reatech-layout .preview-bars i:nth-child(7) { height: 72%; }
+.site-reatech-layout .project-card.case-study .project-top { margin-bottom: 19px; }
+.site-reatech-layout .project-card.case-study .project-category {
+  margin-bottom: 10px;
+  font-size: .62rem;
+}
+.site-reatech-layout .project-card.case-study h3 {
+  font-size: 1.45rem;
+  letter-spacing: -.45px;
+}
+.site-reatech-layout .project-card.case-study .project-description {
+  font-size: .88rem;
+  line-height: 1.75;
+}
+.site-reatech-layout .project-card.case-study .case-details {
+  margin-top: 19px;
+  padding: 18px 0;
+}
+.site-reatech-layout .project-card.case-study .project-tags { margin-top: 18px; }
+.site-reatech-layout .project-card.case-study .project-link {
+  display: inline-flex;
+  margin-top: 16px;
+  margin-right: 18px;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .site-reatech-layout .case-study-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .case-study-grid .project-card:nth-child(3) {
+    grid-column: auto;
+    width: 100%;
+  }
+  .site-reatech-layout .preview-flow { gap: 5px; }
+  .site-reatech-layout .preview-flow span { padding: 8px 6px; font-size: .58rem; }
+}
+@media (max-width: 440px) {
+  .site-reatech-layout .project-preview { padding: 15px; }
+  .site-reatech-layout .preview-flow { flex-wrap: wrap; justify-content: center; }
+  .site-reatech-layout .preview-flow > b { display: none; }
+  .site-reatech-layout .preview-foot { font-size: .55rem; }
+}
+
+
+/* Process and technology sections: clearer editorial hierarchy. */
+.site-reatech-layout .process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.site-reatech-layout .process-step {
+  position: relative;
+  min-height: 250px;
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  background: transparent;
+}
+.site-reatech-layout .process-step:last-child { border-right: 0; }
+.site-reatech-layout .process-step > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 30px;
+  border: 1px solid var(--blue-border);
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font: 700 .72rem 'JetBrains Mono', monospace;
+}
+.site-reatech-layout .process-step > i {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--blue);
+  font-size: 1.15rem;
+}
+.site-reatech-layout .process-step h3 { margin-bottom: 10px; }
+.site-reatech-layout .process-step p {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.7;
+}
+.site-reatech-layout .stack-overview {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--section-alt);
+}
+.site-reatech-layout .stack-overview-label {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--muted);
+  font: 700 .62rem 'JetBrains Mono', monospace;
+  letter-spacing: .9px;
+}
+.site-reatech-layout .stack-overview-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.site-reatech-layout .stack-overview-items span {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .76rem;
+  font-weight: 600;
+}
+.site-reatech-layout .footer {
+  padding: 0;
+  background: var(--footer-bg);
+  color: var(--ink);
+}
+.site-reatech-layout .footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(150px, .8fr));
+  gap: 56px;
+  padding-top: 62px;
+  padding-bottom: 50px;
+}
+.site-reatech-layout .footer-intro { max-width: 360px; }
+.site-reatech-layout .footer-intro > p {
+  max-width: 330px;
+  margin: 16px 0 20px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.75;
+}
+.site-reatech-layout .footer-socials { display: flex; gap: 9px; }
+.site-reatech-layout .footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.site-reatech-layout .footer-socials a:hover {
+  color: var(--blue);
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
+.site-reatech-layout .footer-nav-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.site-reatech-layout .footer-nav-group h3 {
+  margin: 3px 0 7px;
+  color: var(--ink);
+  font-size: .82rem;
+}
+.site-reatech-layout .footer-nav-group a {
+  color: var(--muted);
+  font-size: .82rem;
+  transition: color .2s ease;
+}
+.site-reatech-layout .footer-nav-group a:hover { color: var(--blue); }
+.site-reatech-layout .footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+  border-top: 1px solid var(--line);
+}
+.site-reatech-layout .footer-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.site-reatech-layout .footer-bottom .back-to-top {
+  color: var(--muted);
+  font-size: .75rem;
+}
+@media (max-width: 900px) {
+  .site-reatech-layout .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-reatech-layout .process-step:nth-child(2) { border-right: 0; }
+  .site-reatech-layout .process-step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .site-reatech-layout .footer-main { gap: 32px; }
+}
+@media (max-width: 620px) {
+  .site-reatech-layout .process-grid { grid-template-columns: 1fr; }
+  .site-reatech-layout .process-step {
+    min-height: 0;
+    padding: 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-reatech-layout .process-step:last-child { border-bottom: 0; }
+  .site-reatech-layout .process-step > span { margin-bottom: 18px; }
+  .site-reatech-layout .footer-main { grid-template-columns: 1fr 1fr; padding-top: 46px; }
+  .site-reatech-layout .footer-intro { grid-column: 1 / -1; }
+  .site-reatech-layout .footer-bottom { align-items: flex-start; padding-top: 18px; padding-bottom: 18px; }
+}
+@media (max-width: 390px) {
+  .site-reatech-layout .footer-main { grid-template-columns: 1fr; gap: 28px; }
+  .site-reatech-layout .footer-intro { grid-column: auto; }
+}
