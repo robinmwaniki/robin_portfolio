@@ -138,8 +138,8 @@
   $('#replayCode')?.addEventListener('click', typeCode);
 
   // Filter featured projects without removing them from the document.
-  const projectFilters = $('[data-project-filter]');
-  const projectCards = $('[data-project-category]');
+  const projectFilters = $$('[data-project-filter]');
+  const projectCards = $$('[data-project-category]');
   const projectFilterStatus = $('#projectFilterStatus');
 
   function applyProjectFilter(category) {
