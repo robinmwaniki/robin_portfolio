@@ -2,7 +2,7 @@
 
 Personal portfolio showcasing my software development background, technical skills and selected projects, with a focus on Java, Spring Boot and backend application development.
 
-**Live portfolio:** [robin-portfolio.vercel.app](https://robin-portfolio-chi.vercel.app/)  
+**Hosting target:** Cloudflare Pages (deployment pending)  
 **GitHub:** [robinmwaniki](https://github.com/robinmwaniki)  
 **LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
 
@@ -18,7 +18,7 @@ This repository contains the source code for my personal portfolio.
 - CSS3
 - Vanilla JavaScript (ES6+)
 - GitHub REST API for public profile and repository information
-- Vercel for hosting and Web Analytics
+- Cloudflare Pages for static hosting
 
 ## What the portfolio includes
 
@@ -29,7 +29,7 @@ This repository contains the source code for my personal portfolio.
 - Interactive portfolio terminal
 - GitHub profile statistics and selected public repositories
 - Contact links and a Web3Forms-powered contact form
-- SEO metadata, social sharing previews, structured data and XML sitemap
+- SEO metadata, social sharing previews and structured data (canonical URLs and sitemap are finalized after the production domain is configured)
 
 ## Featured projects
 
@@ -60,6 +60,21 @@ robin_portfolio/
 │   └── workflows/
 └── README.md
 ```
+
+## Deployment — Cloudflare Pages
+
+This is a static HTML, CSS and JavaScript site. It does not require a framework build step.
+
+Recommended Cloudflare Pages settings:
+
+- **Production branch:** `master` (publish production only after the portfolio is ready)
+- **Preview branch:** `develop` (review changes without replacing production)
+- **Build command:** leave blank
+- **Build output directory:** `/` (repository root)
+- **Root directory:** `/`
+- **Environment variables:** none required for the static site
+
+Connect the GitHub repository to Cloudflare Pages and use the settings above. Add the final custom domain in Cloudflare Pages before restoring canonical URLs, absolute social-preview image URLs, and the production XML sitemap. Do not use the retired Vercel URL.
 
 ## Quality checks
 
