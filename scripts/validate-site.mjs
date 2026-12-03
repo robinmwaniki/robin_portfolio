@@ -39,6 +39,26 @@ for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Emplo
   if (!html.includes(requiredText)) errors.push('Missing expected portfolio content: ' + requiredText);
 }
 
+const caseStudyPages = [
+  'projects/faceattend.html',
+  'projects/employee-management-system.html',
+  'projects/student-finance-manager.html'
+];
+for (const page of caseStudyPages) {
+  const pagePath = resolve(root, page);
+  if (!existsSync(pagePath)) {
+    errors.push('Missing project case-study page: ' + page);
+    continue;
+  }
+  const pageHtml = readFileSync(pagePath, 'utf8');
+  if (!pageHtml.toLowerCase().includes('<!doctype html>')) errors.push('Invalid HTML document: ' + page);
+  if (!/<h1\\b/.test(pageHtml)) errors.push('Missing primary heading: ' + page);
+  if (!pageHtml.includes('architecture-list') || !pageHtml.includes('case-repo-list')) {
+    errors.push('Case study is missing architecture or repository details: ' + page);
+  }
+  if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
+}
+
 if (errors.length) {
   console.error('Portfolio validation failed:');
   for (const error of errors) console.error('- ' + error);
