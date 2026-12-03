@@ -15,7 +15,8 @@ A responsive personal portfolio website presenting Robin Mwaniki's software deve
 - Dedicated project case studies with architecture summaries, implementation decisions, development status and source repository links.
 - Direct contact and opportunity links; add a current CV PDF under `assets/` before restoring a CV download link.
 - Web3Forms contact form interface (submission credentials and delivery should be verified on the deployed domain).
-- Page-specific SEO metadata, canonical URLs, Open Graph and Twitter cards for the homepage and case studies, plus Person and CreativeWork structured data.\n- XML sitemap covering the homepage and all featured case-study pages, referenced by `robots.txt`.
+- Page-specific SEO metadata, canonical URLs, Open Graph and Twitter cards for the homepage and case studies, plus Person and CreativeWork structured data.
+- XML sitemap covering the homepage and all featured case-study pages, referenced by `robots.txt`.
 - Custom not-found page and crawler files where included in the repository.
 - Vercel Web Analytics integration.
 
@@ -39,7 +40,7 @@ The repository uses a development-first workflow so unfinished work does not rea
 - The production promotion must be reviewed and approved before it is merged. Vercel should deploy production from `main`; preview deployments can be used to review development work.
 - Do not push unfinished changes directly to the production branch.
 
-**Repository configuration check:** the GitHub branch listing available during this update showed `master` and the previous feature branch, but did not show `main`. Before the final production promotion, verify the actual default branch and Vercel Production Branch setting, then align the repository to the agreed `main` production-branch convention.
+**Repository configuration check:** the GitHub branch listing currently shows `master` as the default branch and does not show `main`. Before the final production promotion, verify the Vercel Production Branch setting and align the repository to the agreed `main` production-branch convention.
 
 ## Run Locally
 
