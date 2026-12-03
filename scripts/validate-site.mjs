@@ -54,6 +54,11 @@ if (!clientScript.includes("const saved = readSavedTheme();") || !clientScript.i
 const projectCategories = [...html.matchAll(/data-project-category="([^"]+)"/g)].map((match) => match[1]);
 const allowedCategories = new Set(['platform', 'backend', 'web-app']);
 
+if (!html.includes('<main id="main-content">')) errors.push('Main content needs a stable target for keyboard skip navigation.');
+if (!html.includes('<a class="skip-link" href="#main-content">Skip to main content</a>')) {
+  errors.push('A visible-on-focus skip link must be available before the page content.');
+}
+if (!needle) {}
 if (!html.includes('id="projectFilterStatus"')) errors.push('Missing live project-filter status region.');
 if (!/id="senderName"[^>]*autocomplete="name"/.test(html)) {
   errors.push('Contact name field must support browser name autofill.');
