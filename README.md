@@ -1,87 +1,99 @@
 # Robin Mwaniki — Developer Portfolio
 
-Personal portfolio showcasing my software development background, technical skills and selected projects, with a focus on Java, Spring Boot and backend application development.
+<p align="center">
+  <img src="profil.jpeg" alt="Robin Mwaniki" width="180" />
+</p>
 
-**Hosting target:** Cloudflare Pages (deployment pending)  
-**GitHub:** [robinmwaniki](https://github.com/robinmwaniki)  
-**LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
+<p align="center">
+  <strong>Junior Software Developer | Java &amp; Spring Boot</strong><br />
+  Nairobi, Kenya
+</p>
+
+<p align="center">
+  <a href="https://robin-portfolio.robinmwaniki3.workers.dev/">Visit the live portfolio</a>
+  ·
+  <a href="https://github.com/robinmwaniki">GitHub</a>
+  ·
+  <a href="https://www.linkedin.com/in/robin-mwaniki-a55598339">LinkedIn</a>
+</p>
 
 ## About
 
-I am a software developer based in Nairobi, Kenya, with a Diploma in Computer Science from Zetech University. My current focus is building maintainable backend applications, REST APIs and practical business systems using Java and Spring Boot.
+I build maintainable backend applications, REST APIs and practical business systems. My primary engineering focus is Java, Spring Boot, relational databases, testing and secure application design.
 
-This repository contains the source code for my personal portfolio.
-
-## Built with
-
-- HTML5
-- CSS3
-- Vanilla JavaScript (ES6+)
-- GitHub REST API for public profile and repository information
-- Cloudflare Pages for static hosting
-
-## What the portfolio includes
-
-- Responsive layout with light and dark themes
-- Professional profile, skills and experience
-- Selected software projects with dedicated case-study pages
-- Project category filters
-- Interactive portfolio terminal
-- GitHub profile statistics and selected public repositories
-- Contact links and a Web3Forms-powered contact form
-- SEO metadata, social sharing previews and structured data (canonical URLs and sitemap are finalized after the production domain is configured)
+This repository contains the source for my personal portfolio: a responsive static website built with HTML, CSS and vanilla JavaScript.
 
 ## Featured projects
 
-| Project | Focus | Current status |
+| Project | Engineering focus | Source |
 |---|---|---|
-| [FaceAttend](https://github.com/robinmwaniki/faceattend-backend) | Employee attendance platform with separate backend, kiosk frontend and recognition-service repositories | Foundation phase |
-| [Employee Management System](https://github.com/robinmwaniki/employment-management-system) | Java, Spring Boot, JWT security and PostgreSQL | Active development |
-| [Student Finance Manager](https://github.com/robinmwaniki/Student-finance-manager) | Student income, expenses, budgets and savings management | Modernisation in progress |
+| **Employee Management System** | Role-based HR workflows, Java backend, React frontend and API gateway. | [Backend](https://github.com/robinmwaniki/employment-management-system) · [Frontend](https://github.com/robinmwaniki/ems_frontend) · [Gateway](https://github.com/robinmwaniki/ems-gateway) |
+| **FaceAttend** | Kiosk-only employee attendance platform with a modular backend and separate recognition service. | [Backend](https://github.com/robinmwaniki/faceattend-backend) · [Frontend](https://github.com/robinmwaniki/faceattend-frontend) · [Recognition](https://github.com/robinmwaniki/faceattend-recognition) |
+| **Student Finance Manager** | Income, expenses, budgets, savings and financial reporting. | [Repository](https://github.com/robinmwaniki/Student-finance-manager) |
+| **Smart Attachment Platform** | Student placement, internship applications and supervision workflows. | [Backend](https://github.com/robinmwaniki/Smart-Attachment_-Internship-Management-Platform) · [Frontend](https://github.com/robinmwaniki/smart-attachment-frontend) |
 
-The case studies describe each project's scope and distinguish implemented work from planned or in-progress capabilities.
+Project case studies distinguish implemented functionality from planned or in-progress work.
+
+## Built with
+
+- HTML5 and semantic markup
+- CSS3 with responsive layouts and light/dark themes
+- Vanilla JavaScript (ES modules are not required)
+- GitHub REST API for public profile and repository information
+- Cloudflare Workers for hosting
+
+## Portfolio features
+
+- Responsive layout and accessible navigation.
+- Light and dark themes with persisted preference.
+- Project filters and dedicated project case studies.
+- Skills, experience and backend engineering focus.
+- Contact form and direct contact links.
+- SEO metadata, structured data and social sharing metadata.
+- Reduced-motion support and keyboard-accessible interactions.
+
+## Deployment
+
+<badge>Live</badge>
+
+The production portfolio is hosted on **Cloudflare Workers**:
+
+**[https://robin-portfolio.robinmwaniki3.workers.dev/](https://robin-portfolio.robinmwaniki3.workers.dev/)**
+
+The site is a static HTML, CSS and JavaScript application. There is no frontend framework build step. Keep production deployment settings and secrets in Cloudflare; do not commit credentials or deployment tokens.
+
+## Quality checks
+
+The repository includes static validation for JavaScript syntax, required page sections, internal links, local assets, case-study pages, accessibility hooks and SEO metadata.
+
+Run the checks from the repository root:
+
+```bash
+node --check script.js
+node scripts/validate-site.mjs
+```
 
 ## Repository structure
 
 ```text
-robin_portfolio/
+.
 ├── index.html
 ├── style.css
 ├── script.js
-├── project-case-study.css
+├── profil.jpeg
 ├── projects/
-│   ├── faceattend.html
 │   ├── employee-management-system.html
+│   ├── faceattend.html
 │   └── student-finance-manager.html
-├── assets/
 ├── scripts/
 │   └── validate-site.mjs
-├── .github/
-│   └── workflows/
-└── README.md
+└── .github/
+    └── workflows/
+        └── portfolio-checks.yml
 ```
-
-## Deployment — Cloudflare Pages
-
-This is a static HTML, CSS and JavaScript site. It does not require a framework build step.
-
-Recommended Cloudflare Pages settings:
-
-- **Production branch:** `master` (publish production only after the portfolio is ready)
-- **Preview branch:** `develop` (review changes without replacing production)
-- **Build command:** leave blank
-- **Build output directory:** `.` (repository root)
-- **Root directory:** `/` (repository root)
-- **Environment variables:** none required for the static site
-
-Connect the GitHub repository to Cloudflare Pages and use the settings above. Add the final custom domain in Cloudflare Pages before restoring canonical URLs, absolute social-preview image URLs, and the production XML sitemap. Do not use the retired Vercel URL.
-
-## Quality checks
-
-GitHub Actions validates JavaScript syntax and checks the portfolio's required sections, internal links, local assets, project case studies and SEO metadata.
 
 ## Contact
 
 - **Email:** [robinmwaniki3@gmail.com](mailto:robinmwaniki3@gmail.com)
-- **LinkedIn:** [linkedin.com/in/robin-mwaniki-a55598339](https://www.linkedin.com/in/robin-mwaniki-a55598339)
-- **GitHub:** [github.com/robinmwaniki](https://github.com/robinmwaniki)
+- **LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
+- **GitHub:** [robinmwaniki](https://github.com/robinmwaniki)
