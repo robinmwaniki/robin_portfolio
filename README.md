@@ -1,8 +1,13 @@
 # Robin Mwaniki — Developer Portfolio
 
+<p align="center">
+  <img src="profil.jpeg" alt="Robin Mwaniki — portfolio profile photograph" width="180" />
+</p>
+
 Personal portfolio showcasing my software development background, technical skills and selected projects, with a focus on Java, Spring Boot and backend application development.
 
-**Hosting target:** Cloudflare Pages (deployment pending)  
+**Live site:** [robin-portfolio.robinmwaniki3.workers.dev](https://robin-portfolio.robinmwaniki3.workers.dev/)  
+**Hosting:** Cloudflare Workers  
 **GitHub:** [robinmwaniki](https://github.com/robinmwaniki)  
 **LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
 
@@ -18,7 +23,7 @@ This repository contains the source code for my personal portfolio.
 - CSS3
 - Vanilla JavaScript (ES6+)
 - GitHub REST API for public profile and repository information
-- Cloudflare Pages for static hosting
+- Cloudflare Workers for static-site delivery
 
 ## What the portfolio includes
 
@@ -61,11 +66,13 @@ robin_portfolio/
 └── README.md
 ```
 
-## Deployment — Cloudflare Pages
+## Deployment — Cloudflare Workers
 
 This is a static HTML, CSS and JavaScript site. It does not require a framework build step.
 
-Recommended Cloudflare Pages settings:
+The production portfolio is currently served from the Cloudflare Workers URL above. The site is static HTML, CSS and JavaScript and does not require a framework build step. Configure the Worker/static-assets deployment in Cloudflare and keep production secrets out of the browser bundle.
+
+
 
 - **Production branch:** `master` (publish production only after the portfolio is ready)
 - **Preview branch:** `develop` (review changes without replacing production)
@@ -74,7 +81,7 @@ Recommended Cloudflare Pages settings:
 - **Root directory:** `/` (repository root)
 - **Environment variables:** none required for the static site
 
-Connect the GitHub repository to Cloudflare Pages and use the settings above. Add the final custom domain in Cloudflare Pages before restoring canonical URLs, absolute social-preview image URLs, and the production XML sitemap. Do not use the retired Vercel URL.
+For a fresh deployment, verify the Cloudflare build/deployment configuration and production branch before publishing. Keep the live URL and canonical metadata synchronized. Do not use the retired Vercel URL.
 
 ## Quality checks
 
