@@ -54,7 +54,7 @@ Project case studies distinguish implemented functionality from planned or in-pr
 
 ## Deployment
 
-<badge>Live</badge>
+**Production status:** Live
 
 The production portfolio is hosted on **Cloudflare Workers**:
 
