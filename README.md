@@ -68,20 +68,11 @@ robin_portfolio/
 
 ## Deployment — Cloudflare Workers
 
-This is a static HTML, CSS and JavaScript site. It does not require a framework build step.
+The live portfolio is served from [robin-portfolio.robinmwaniki3.workers.dev](https://robin-portfolio.robinmwaniki3.workers.dev/). The site is static HTML, CSS and JavaScript and does not require a framework build step.
 
-The production portfolio is currently served from the Cloudflare Workers URL above. The site is static HTML, CSS and JavaScript and does not require a framework build step. Configure the Worker/static-assets deployment in Cloudflare and keep production secrets out of the browser bundle.
+The Cloudflare Workers service is already configured for production. Before changing its deployment settings, verify the configured asset directory, production branch and preview behavior in the Cloudflare dashboard. Keep secrets out of browser-delivered files and synchronize the live URL with canonical and social-preview metadata.
 
-
-
-- **Production branch:** `master` (publish production only after the portfolio is ready)
-- **Preview branch:** `develop` (review changes without replacing production)
-- **Build command:** leave blank
-- **Build output directory:** `.` (repository root)
-- **Root directory:** `/` (repository root)
-- **Environment variables:** none required for the static site
-
-For a fresh deployment, verify the Cloudflare build/deployment configuration and production branch before publishing. Keep the live URL and canonical metadata synchronized. Do not use the retired Vercel URL.
+The repository does not currently document a self-contained Wrangler configuration, so do not assume a local deployment command reproduces the production Worker. Do not use the retired Vercel URL.
 
 ## Quality checks
 
