@@ -421,4 +421,27 @@
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
+
+  // Highlight the navigation link for the section currently in view.
+  const navigationAnchors = $('.nav-links a[href^="#"]');
+  const observedSections = navigationAnchors
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navigationAnchors.forEach(link => {
+          const current = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('is-current', current);
+          if (current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+
+    observedSections.forEach(section => sectionObserver.observe(section));
+  }
+
 })();
