@@ -4173,3 +4173,13 @@ body.site-reatech-layout::before { display: none; }
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Make conceptual project previews explicit until authentic product screenshots are available. */
+.preview-disclaimer {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted, #667085);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
