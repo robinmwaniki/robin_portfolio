@@ -423,7 +423,7 @@
   if (year) year.textContent = new Date().getFullYear();
 
   // Highlight the navigation link for the section currently in view.
-  const navigationAnchors = $('.nav-links a[href^="#"]');
+  const navigationAnchors = $$('.nav-links a[href^="#"]');
   const observedSections = navigationAnchors
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
