@@ -4122,3 +4122,54 @@ body.site-reatech-layout::before { display: none; }
     transition: none;
   }
 }
+
+/* Mobile hero overflow correction: allow the headline and content to shrink and wrap. */
+@media (max-width: 560px) {
+  .site-reatech-layout .hero-layout,
+  .site-reatech-layout .hero-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-reatech-layout .hero h1,
+  .site-reatech-layout .hero h1 span {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .site-reatech-layout .hero h1 span {
+    display: block;
+  }
+
+  .site-reatech-layout .availability {
+    max-width: 100%;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+
+  .site-reatech-layout .hero-description,
+  .site-reatech-layout .hero h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .site-reatech-layout .hero-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .site-reatech-layout .hero-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+    justify-content: center;
+  }
+
+  .site-reatech-layout .hero-bottom {
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    overflow-wrap: anywhere;
+  }
+}
