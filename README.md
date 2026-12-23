@@ -82,7 +82,7 @@ The live portfolio is served from [robin-portfolio.robinmwaniki3.workers.dev](ht
 
 The Cloudflare Workers service is already configured for production. Before changing its deployment settings, verify the configured asset directory, production branch and preview behavior in the Cloudflare dashboard. Keep secrets out of browser-delivered files and synchronize the live URL with canonical and social-preview metadata.
 
-The repository does not currently document a self-contained Wrangler configuration, so do not assume a local deployment command reproduces the production Worker. Do not use the retired Vercel URL.
+The repository includes a source-controlled `wrangler.jsonc` configuration for the `robin-portfolio` Worker. It serves static assets from the repository root (`.`) and uses `404-page` handling for missing routes. The accompanying `.assetsignore` excludes repository metadata, workflows, scripts and documentation from the deployed asset bundle. This configuration documents the Worker asset layout; it does not replace verification of the Cloudflare dashboard's production branch, build settings or pull-request preview configuration. Do not use the retired Vercel URL.
 
 ## Quality checks
 
