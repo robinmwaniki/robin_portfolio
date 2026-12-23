@@ -53,7 +53,7 @@ for (const reference of references) {
   }
 }
 
-for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Employee Management System']) {
+for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Employee Management System', 'Smart Attachment &amp; Internship Management Platform']) {
   if (!html.includes(requiredText)) errors.push('Missing expected portfolio content: ' + requiredText);
 }
 
@@ -106,7 +106,7 @@ if (!html.includes('aria-label="Filter projects by category"')) errors.push('Pro
 if (filterButtons.length !== 4 || !filterButtons.includes('all')) {
   errors.push('Expected four project filter buttons, including the all-projects filter.');
 }
-if (projectCategories.length !== 3) errors.push('Expected three featured project cards with filter categories.');
+if (projectCategories.length !== 4) errors.push('Expected four featured project cards with filter categories.');
 for (const category of projectCategories) {
   if (!allowedCategories.has(category)) errors.push('Unknown project category: ' + category);
 }
@@ -114,7 +114,8 @@ for (const category of projectCategories) {
 const caseStudyPages = [
   'projects/faceattend.html',
   'projects/employee-management-system.html',
-  'projects/student-finance-manager.html'
+  'projects/student-finance-manager.html',
+  'projects/smart-attachment-platform.html'
 ];
 for (const page of caseStudyPages) {
   const pagePath = resolve(root, page);
