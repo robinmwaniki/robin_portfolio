@@ -13,7 +13,17 @@ Personal portfolio showcasing my software development background, technical skil
 
 ## About
 
-I am a software developer based in Nairobi, Kenya, with a Diploma in Computer Science from Zetech University. My current focus is building maintainable backend applications, REST APIs and practical business systems using Java and Spring Boot.
+I am a Junior Software Developer based in Nairobi, Kenya, and a Computer Science diploma graduate from Zetech University. My experience includes building backend applications, REST APIs and practical business systems, with a focus on Java and Spring Boot. I also work with modern frontend technologies and PHP/Laravel.
+
+## Technical skills
+
+- **Languages:** Java, PHP, TypeScript, JavaScript, HTML5, CSS3
+- **Frontend:** React
+- **Backend:** Spring Boot, Laravel, REST APIs, Spring Data JPA
+- **Databases:** PostgreSQL, MySQL
+- **Testing:** JUnit, Postman
+- **Build tools:** Maven
+- **Tools:** Git, Docker
 
 This repository contains the source code for my personal portfolio.
 

@@ -315,7 +315,7 @@
     help: 'Available commands: about, skills, experience, projects, contact, github, clear. Try one of them.',
     about: 'I am Robin Mwaniki, a Computer Science diploma graduate and software developer based in Nairobi, Kenya. I focus on Java, Spring Boot and backend application development.',
     skills: 'Java · Spring Boot · REST APIs · Spring Data JPA · PostgreSQL · MySQL · PHP · HTML · CSS · Git · Maven · Docker · Postman · JUnit.',
-    experience: 'Continuing as a Developer Intern at Data Integrated Limited from August 2026 after completing my industrial attachment there (May–August 2026). My experience includes backend development, CRM REST endpoints, Spring Data JPA, PostgreSQL, JUnit and Postman.',
+    experience: 'Completed my industrial attachment in the Payments Department at Data Integrated Limited (May–August 2026). My experience includes Java and Spring Boot backend development, CRM REST API endpoints and dashboard functionality, Spring Data JPA, PostgreSQL, JUnit and Postman.',
     projects: 'Featured projects: FaceAttend (attendance platform foundation), Employee Management System (Spring Boot backend), and Student Finance Manager (Laravel/PostgreSQL modernisation). Scroll to the Projects section or type github to browse source repositories.',
     contact: 'Email: robinmwaniki3@gmail.com | WhatsApp: +254 110 628 542. Use the contact form near the bottom of this page.',
     github: 'Opening github.com/robinmwaniki in a new tab.'
