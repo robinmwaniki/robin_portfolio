@@ -8,6 +8,7 @@ const requiredIds = ['home', 'about', 'services', 'skills', 'projects', 'process
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const errors = [];
+const siteUrl = 'https://robin-portfolio.robinmwaniki3.workers.dev';
 
 for (const id of requiredIds) {
   if (!idSet.has(id)) errors.push('Missing required section id: #' + id);
@@ -171,9 +172,30 @@ for (const page of caseStudyPages) {
   if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"')) {
     errors.push('Missing Open Graph title or description: ' + page);
   }
+  const pageUrl = siteUrl + '/' + page;
+  if (!pageHtml.includes('<link rel="canonical" href="' + pageUrl + '">')) errors.push('Missing or incorrect canonical URL: ' + page);
+  if (!pageHtml.includes('<meta property="og:url" content="' + pageUrl + '">')) errors.push('Missing or incorrect Open Graph URL: ' + page);
   if (!pageHtml.includes('name="twitter:card"')) errors.push('Missing Twitter card metadata: ' + page);
   if (!pageHtml.includes('"@type":"CreativeWork"')) errors.push('Missing CreativeWork structured data: ' + page);
   if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
+}
+
+const canonicalUrl = siteUrl + '/';
+if (!html.includes('<link rel="canonical" href="' + canonicalUrl + '">')) errors.push('Homepage must declare its canonical URL on the live domain.');
+if (!html.includes('<meta property="og:url" content="' + canonicalUrl + '">')) errors.push('Homepage must declare its Open Graph URL.');
+const sitemapPath = resolve(root, 'sitemap.xml');
+const robotsPath = resolve(root, 'robots.txt');
+if (!existsSync(sitemapPath)) {
+  errors.push('Missing sitemap.xml.');
+} else {
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  if (!sitemap.includes('<urlset') || !sitemap.includes('</urlset>')) errors.push('Sitemap must contain a urlset root element.');
+  for (const url of [canonicalUrl, ...caseStudyPages.map(page => siteUrl + '/' + page)]) {
+    if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('Sitemap is missing URL: ' + url);
+  }
+}
+if (!existsSync(robotsPath) || !readFileSync(robotsPath, 'utf8').includes('Sitemap: ' + siteUrl + '/sitemap.xml')) {
+  errors.push('robots.txt must declare the live sitemap URL.');
 }
 
 if (html.includes('robin-portfolio-chi.vercel.app')) errors.push('Retired Vercel URL remains in homepage metadata.');
