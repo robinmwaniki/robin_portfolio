@@ -62,6 +62,9 @@ const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((
 if (!clientScript.includes("const projectFilters = $$('[data-project-filter]')")) {
   errors.push('Project filters must use querySelectorAll through the $ helper.');
 }
+if (!clientScript.includes("const navigationAnchors = $$('.nav-links a[href^=\"#\"]')")) {
+  errors.push('Current-section navigation must collect all in-page links with the $$ helper.');
+}
 if (!/const projectCards = \$\$\(/.test(clientScript)) {
   errors.push('Project cards must use querySelectorAll through the $ helper.');
 }
