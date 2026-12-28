@@ -315,7 +315,7 @@
     help: 'Available commands: about, skills, experience, projects, contact, github, clear. Try one of them.',
     about: 'I am Robin Mwaniki, a Computer Science diploma graduate and software developer based in Nairobi, Kenya. I focus on Java, Spring Boot and backend application development.',
     skills: 'Java · Spring Boot · REST APIs · Spring Data JPA · PostgreSQL · MySQL · PHP · HTML · CSS · Git · Maven · Docker · Postman · JUnit.',
-    experience: 'Continuing as a Developer Intern at Data Integrated Limited from August 2026 after completing my industrial attachment there (May–August 2026). My experience includes backend development, CRM REST endpoints, Spring Data JPA, PostgreSQL, JUnit and Postman.',
+    experience: 'I am currently a Developer Intern in the Payments Department at Data Integrated Limited (May 2026–Present). My work includes Java and Spring Boot backend development, CRM REST API endpoints and dashboard functionality, Spring Data JPA, PostgreSQL, JUnit and Postman.',
     projects: 'Featured projects: FaceAttend (attendance platform foundation), Employee Management System (Spring Boot backend), and Student Finance Manager (Laravel/PostgreSQL modernisation). Scroll to the Projects section or type github to browse source repositories.',
     contact: 'Email: robinmwaniki3@gmail.com | WhatsApp: +254 110 628 542. Use the contact form near the bottom of this page.',
     github: 'Opening github.com/robinmwaniki in a new tab.'
@@ -421,4 +421,27 @@
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
+
+  // Highlight the navigation link for the section currently in view.
+  const navigationAnchors = $$('.nav-links a[href^="#"]');
+  const observedSections = navigationAnchors
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navigationAnchors.forEach(link => {
+          const current = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('is-current', current);
+          if (current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+
+    observedSections.forEach(section => sectionObserver.observe(section));
+  }
+
 })();

@@ -1,8 +1,13 @@
 # Robin Mwaniki — Developer Portfolio
 
+<p align="center">
+  <img src="profil.jpeg" alt="Robin Mwaniki — portfolio profile photograph" width="180" />
+</p>
+
 Personal portfolio showcasing my software development background, technical skills and selected projects, with a focus on Java, Spring Boot and backend application development.
 
-**Hosting target:** Cloudflare Pages (deployment pending)  
+**Live site:** [robin-portfolio.robinmwaniki3.workers.dev](https://robin-portfolio.robinmwaniki3.workers.dev/)  
+**Hosting:** Cloudflare Workers  
 **GitHub:** [robinmwaniki](https://github.com/robinmwaniki)  
 **LinkedIn:** [Robin Mwaniki](https://www.linkedin.com/in/robin-mwaniki-a55598339)
 
@@ -28,7 +33,7 @@ This repository contains the source code for my personal portfolio.
 - CSS3
 - Vanilla JavaScript (ES6+)
 - GitHub REST API for public profile and repository information
-- Cloudflare Pages for static hosting
+- Cloudflare Workers for static-site delivery
 
 ## What the portfolio includes
 
@@ -39,7 +44,7 @@ This repository contains the source code for my personal portfolio.
 - Interactive portfolio terminal
 - GitHub profile statistics and selected public repositories
 - Contact links and a Web3Forms-powered contact form
-- SEO metadata, social sharing previews and structured data (canonical URLs and sitemap are finalized after the production domain is configured)
+- SEO metadata, canonical URLs, Open Graph and Twitter sharing previews, structured data and an XML sitemap
 
 ## Featured projects
 
@@ -62,7 +67,8 @@ robin_portfolio/
 ├── projects/
 │   ├── faceattend.html
 │   ├── employee-management-system.html
-│   └── student-finance-manager.html
+│   ├── student-finance-manager.html
+│   └── smart-attachment-platform.html
 ├── assets/
 ├── scripts/
 │   └── validate-site.mjs
@@ -71,20 +77,13 @@ robin_portfolio/
 └── README.md
 ```
 
-## Deployment — Cloudflare Pages
+## Deployment — Cloudflare Workers
 
-This is a static HTML, CSS and JavaScript site. It does not require a framework build step.
+The live portfolio is served from [robin-portfolio.robinmwaniki3.workers.dev](https://robin-portfolio.robinmwaniki3.workers.dev/). The site is static HTML, CSS and JavaScript and does not require a framework build step.
 
-Recommended Cloudflare Pages settings:
+The Cloudflare Workers service is already configured for production. Before changing its deployment settings, verify the configured asset directory, production branch and preview behavior in the Cloudflare dashboard. Keep secrets out of browser-delivered files and keep canonical URLs, social-preview metadata, `robots.txt` and `sitemap.xml` aligned with the live URL.
 
-- **Production branch:** `master` (publish production only after the portfolio is ready)
-- **Preview branch:** `develop` (review changes without replacing production)
-- **Build command:** leave blank
-- **Build output directory:** `.` (repository root)
-- **Root directory:** `/` (repository root)
-- **Environment variables:** none required for the static site
-
-Connect the GitHub repository to Cloudflare Pages and use the settings above. Add the final custom domain in Cloudflare Pages before restoring canonical URLs, absolute social-preview image URLs, and the production XML sitemap. Do not use the retired Vercel URL.
+The repository includes a source-controlled `wrangler.jsonc` configuration for the `robin-portfolio` Worker. It serves static assets from the repository root (`.`) and uses `404-page` handling for missing routes. The accompanying `.assetsignore` excludes repository metadata, workflows, scripts and documentation from the deployed asset bundle. This configuration documents the Worker asset layout; it does not replace verification of the Cloudflare dashboard's production branch, build settings or pull-request preview configuration. Do not use the retired Vercel URL.
 
 ## Quality checks
 

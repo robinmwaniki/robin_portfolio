@@ -4,10 +4,24 @@ import { dirname, resolve } from 'node:path';
 const root = process.cwd();
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 const clientScript = readFileSync(resolve(root, 'script.js'), 'utf8');
+const stylesheet = readFileSync(resolve(root, 'style.css'), 'utf8');
 const requiredIds = ['home', 'about', 'services', 'skills', 'projects', 'process', 'experience', 'contact'];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const errors = [];
+const siteUrl = 'https://robin-portfolio.robinmwaniki3.workers.dev';
+
+const backgroundAssets = [
+  'assets/hero-tech-background.svg',
+  'assets/section-network-background.svg',
+  'assets/section-orbit-background.svg'
+];
+for (const asset of backgroundAssets) {
+  if (!existsSync(resolve(root, asset))) errors.push('Missing portfolio background image: ' + asset);
+  if (!stylesheet.includes('url("' + asset + '")')) errors.push('Background image is not referenced by the stylesheet: ' + asset);
+}
+if (!stylesheet.includes('.site-reatech-layout .hero::before')) errors.push('Hero background image layer is missing.');
+if (!stylesheet.includes('@media (max-width: 760px)')) errors.push('Responsive background image rules are missing.');
 
 for (const id of requiredIds) {
   if (!idSet.has(id)) errors.push('Missing required section id: #' + id);
@@ -53,7 +67,7 @@ for (const reference of references) {
   }
 }
 
-for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Employee Management System']) {
+for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Employee Management System', 'Smart Attachment &amp; Internship Management Platform']) {
   if (!html.includes(requiredText)) errors.push('Missing expected portfolio content: ' + requiredText);
 }
 
@@ -61,6 +75,9 @@ for (const requiredText of ['Robin Mwaniki', 'Spring Boot', 'FaceAttend', 'Emplo
 const filterButtons = [...html.matchAll(/data-project-filter="([^"]+)"/g)].map((match) => match[1]);
 if (!clientScript.includes("const projectFilters = $$('[data-project-filter]')")) {
   errors.push('Project filters must use querySelectorAll through the $ helper.');
+}
+if (!clientScript.includes("const navigationAnchors = $$('.nav-links a[href^=\"#\"]')")) {
+  errors.push('Current-section navigation must collect all in-page links with the $$ helper.');
 }
 if (!/const projectCards = \$\$\(/.test(clientScript)) {
   errors.push('Project cards must use querySelectorAll through the $ helper.');
@@ -106,7 +123,7 @@ if (!html.includes('aria-label="Filter projects by category"')) errors.push('Pro
 if (filterButtons.length !== 4 || !filterButtons.includes('all')) {
   errors.push('Expected four project filter buttons, including the all-projects filter.');
 }
-if (projectCategories.length !== 3) errors.push('Expected three featured project cards with filter categories.');
+if (projectCategories.length !== 4) errors.push('Expected four featured project cards with filter categories.');
 for (const category of projectCategories) {
   if (!allowedCategories.has(category)) errors.push('Unknown project category: ' + category);
 }
@@ -114,7 +131,8 @@ for (const category of projectCategories) {
 const caseStudyPages = [
   'projects/faceattend.html',
   'projects/employee-management-system.html',
-  'projects/student-finance-manager.html'
+  'projects/student-finance-manager.html',
+  'projects/smart-attachment-platform.html'
 ];
 for (const page of caseStudyPages) {
   const pagePath = resolve(root, page);
@@ -170,9 +188,30 @@ for (const page of caseStudyPages) {
   if (!pageHtml.includes('property="og:title"') || !pageHtml.includes('property="og:description"')) {
     errors.push('Missing Open Graph title or description: ' + page);
   }
+  const pageUrl = siteUrl + '/' + page;
+  if (!pageHtml.includes('<link rel="canonical" href="' + pageUrl + '">')) errors.push('Missing or incorrect canonical URL: ' + page);
+  if (!pageHtml.includes('<meta property="og:url" content="' + pageUrl + '">')) errors.push('Missing or incorrect Open Graph URL: ' + page);
   if (!pageHtml.includes('name="twitter:card"')) errors.push('Missing Twitter card metadata: ' + page);
   if (!pageHtml.includes('"@type":"CreativeWork"')) errors.push('Missing CreativeWork structured data: ' + page);
   if (!html.includes('href="' + page + '"')) errors.push('Missing homepage link to case study: ' + page);
+}
+
+const canonicalUrl = siteUrl + '/';
+if (!html.includes('<link rel="canonical" href="' + canonicalUrl + '">')) errors.push('Homepage must declare its canonical URL on the live domain.');
+if (!html.includes('<meta property="og:url" content="' + canonicalUrl + '">')) errors.push('Homepage must declare its Open Graph URL.');
+const sitemapPath = resolve(root, 'sitemap.xml');
+const robotsPath = resolve(root, 'robots.txt');
+if (!existsSync(sitemapPath)) {
+  errors.push('Missing sitemap.xml.');
+} else {
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  if (!sitemap.includes('<urlset') || !sitemap.includes('</urlset>')) errors.push('Sitemap must contain a urlset root element.');
+  for (const url of [canonicalUrl, ...caseStudyPages.map(page => siteUrl + '/' + page)]) {
+    if (!sitemap.includes('<loc>' + url + '</loc>')) errors.push('Sitemap is missing URL: ' + url);
+  }
+}
+if (!existsSync(robotsPath) || !readFileSync(robotsPath, 'utf8').includes('Sitemap: ' + siteUrl + '/sitemap.xml')) {
+  errors.push('robots.txt must declare the live sitemap URL.');
 }
 
 if (html.includes('robin-portfolio-chi.vercel.app')) errors.push('Retired Vercel URL remains in homepage metadata.');
