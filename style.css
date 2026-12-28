@@ -4277,15 +4277,4 @@ body.site-reatech-layout::before { display: none; }
   .site-reatech-layout #hire::before {
     opacity: .48;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-reatech-layout .hero::before,
-  .site-reatech-layout #projects::before,
-  .site-reatech-layout #about::before,
-  .site-reatech-layout #skills::before,
-  .site-reatech-layout #experience::before,
-  .site-reatech-layout #contact::before,
-  .site-reatech-layout #hire::before {
-    scroll-behavior: auto;
-  }
-}
+}\n
