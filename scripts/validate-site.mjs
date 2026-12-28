@@ -4,10 +4,23 @@ import { dirname, resolve } from 'node:path';
 const root = process.cwd();
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 const clientScript = readFileSync(resolve(root, 'script.js'), 'utf8');
+const stylesheet = readFileSync(resolve(root, 'style.css'), 'utf8');
 const requiredIds = ['home', 'about', 'services', 'skills', 'projects', 'process', 'experience', 'contact'];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const idSet = new Set(ids);
 const errors = [];
+
+const backgroundAssets = [
+  'assets/hero-tech-background.svg',
+  'assets/section-network-background.svg',
+  'assets/section-orbit-background.svg'
+];
+for (const asset of backgroundAssets) {
+  if (!existsSync(resolve(root, asset))) errors.push('Missing portfolio background image: ' + asset);
+  if (!stylesheet.includes('url("' + asset + '")')) errors.push('Background image is not referenced by the stylesheet: ' + asset);
+}
+if (!stylesheet.includes('.site-reatech-layout .hero::before')) errors.push('Hero background image layer is missing.');
+if (!stylesheet.includes('@media (max-width: 760px)')) errors.push('Responsive background image rules are missing.');
 
 for (const id of requiredIds) {
   if (!idSet.has(id)) errors.push('Missing required section id: #' + id);
