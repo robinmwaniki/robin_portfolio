@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+<defs><pattern id="p" width="88" height="88" patternUnits="userSpaceOnUse"><path d="M88 0H0V88" stroke="#4B86D8" stroke-opacity=".18"/><circle cx="0" cy="0" r="2" fill="#4B86D8" fill-opacity=".32"/></pattern><radialGradient id="g"><stop stop-color="#3B82F6" stop-opacity=".22"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#p)"/><ellipse cx="1260" cy="230" rx="500" ry="390" fill="url(#g)"/><ellipse cx="260" cy="820" rx="420" ry="300" fill="url(#g)"/>
+<g stroke="#4F8BD9" stroke-opacity=".22" stroke-width="1.5"><path d="M160 180 430 360 710 220 980 430 1250 250 1510 470"/><path d="M90 690 360 520 650 730 930 560 1190 770 1490 610"/></g>
+<g fill="#4F8BD9" fill-opacity=".36"><circle cx="160" cy="180" r="5"/><circle cx="430" cy="360" r="5"/><circle cx="710" cy="220" r="5"/><circle cx="980" cy="430" r="5"/><circle cx="1250" cy="250" r="5"/><circle cx="1510" cy="470" r="5"/><circle cx="90" cy="690" r="5"/><circle cx="360" cy="520" r="5"/><circle cx="650" cy="730" r="5"/><circle cx="930" cy="560" r="5"/><circle cx="1190" cy="770" r="5"/><circle cx="1490" cy="610" r="5"/></g>
+</svg>
