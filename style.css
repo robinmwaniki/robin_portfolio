@@ -4183,3 +4183,98 @@ body.site-reatech-layout::before { display: none; }
   line-height: 1.45;
   letter-spacing: 0.01em;
 }
+
+
+/* ---------- Atmospheric background artwork ---------- */
+/* Original, lightweight SVG artwork is stored locally so backgrounds do not
+   depend on third-party image hosts and remain available offline. */
+.site-reatech-layout .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+}
+.site-reatech-layout .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 42%, color-mix(in srgb, var(--bg) 58%, transparent) 100%),
+    url("assets/hero-tech-background.svg");
+  background-position: center, center;
+  background-size: cover, cover;
+  opacity: .98;
+}
+.site-reatech-layout #projects,
+.site-reatech-layout #about,
+.site-reatech-layout #skills,
+.site-reatech-layout #experience,
+.site-reatech-layout #contact,
+.site-reatech-layout #hire {
+  isolation: isolate;
+  overflow: hidden;
+}
+.site-reatech-layout #projects::before,
+.site-reatech-layout #about::before,
+.site-reatech-layout #skills::before,
+.site-reatech-layout #experience::before,
+.site-reatech-layout #contact::before,
+.site-reatech-layout #hire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: .78;
+}
+.site-reatech-layout #projects::before,
+.site-reatech-layout #experience::before {
+  background-image:
+    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 82%, transparent)),
+    url("assets/section-network-background.svg");
+  background-position: center, center;
+}
+.site-reatech-layout #about::before,
+.site-reatech-layout #contact::before,
+.site-reatech-layout #hire::before {
+  background-image:
+    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 82%, transparent)),
+    url("assets/section-orbit-background.svg");
+  background-position: center, center;
+}
+.site-reatech-layout #skills::before {
+  background-image:
+    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 82%, transparent)),
+    url("assets/section-network-background.svg");
+  background-position: center, 72% center;
+}
+.site-reatech-layout .hero > .container,
+.site-reatech-layout #projects > .container,
+.site-reatech-layout #about > .container,
+.site-reatech-layout #skills > .container,
+.site-reatech-layout #experience > .container,
+.site-reatech-layout #contact > .container,
+.site-reatech-layout #hire > .container {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .site-reatech-layout .hero::before {
+    background-image:
+      linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 65%, var(--bg) 100%),
+      url("assets/hero-tech-background.svg");
+    background-position: center, 62% center;
+  }
+  .site-reatech-layout #projects::before,
+  .site-reatech-layout #about::before,
+  .site-reatech-layout #skills::before,
+  .site-reatech-layout #experience::before,
+  .site-reatech-layout #contact::before,
+  .site-reatech-layout #hire::before {
+    opacity: .48;
+  }
+}
